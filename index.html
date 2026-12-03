@@ -1331,204 +1331,225 @@
                             </div>
                         </div>
                     </article>
+                    <div id="view-more-projects-wrap" class="flex justify-center lg:hidden">
+                        <button id="view-more-projects-btn" type="button"
+                            class="px-8 py-3.5 border border-border-subtle bg-surface-container text-foreground rounded-full font-label-md text-sm hover:bg-primary hover:text-on-primary transition-all duration-300 inline-flex items-center gap-2 shadow-sm">
+                            <span>View More Projects</span>
+                            <span class="material-symbols-outlined text-sm">expand_more</span>
+                        </button>
+                    </div>
+                    <div id="more-projects" class="hidden lg:block space-y-24">
 
-                    <!-- Project 3: Smart Recipe Generator -->
-                    <article class="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center reveal reveal-fade-up">
-                        <div class="lg:w-1/2 order-2 lg:order-1">
-                            <div class="flex items-center gap-4 mb-4">
-                                <span class="font-label-sm text-text-muted tracking-widest font-semibold">03</span>
-                                <div class="h-[1px] w-8 bg-border-subtle"></div>
-                                <span class="font-label-sm text-text-muted uppercase tracking-wider font-semibold">Web
-                                    Application &amp; API</span>
-                                <span
-                                    class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300">Live</span>
+                        <!-- Project 3: Smart Recipe Generator -->
+                        <article class="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center reveal reveal-fade-up">
+                            <div class="lg:w-1/2 order-2 lg:order-1">
+                                <div class="flex items-center gap-4 mb-4">
+                                    <span class="font-label-sm text-text-muted tracking-widest font-semibold">03</span>
+                                    <div class="h-[1px] w-8 bg-border-subtle"></div>
+                                    <span
+                                        class="font-label-sm text-text-muted uppercase tracking-wider font-semibold">Web
+                                        Application &amp; API</span>
+                                    <span
+                                        class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300">Live</span>
+                                </div>
+                                <h3 class="font-playfair text-3xl md:text-4xl mb-4 text-foreground font-bold">A²
+                                    Kitchen:
+                                    Smart
+                                    Recipe Generator</h3>
+                                <p class="text-text-muted font-body-lg mb-4 leading-relaxed">
+                                    A responsive culinary recommendation web app that integrates Spoonacular REST API
+                                    with
+                                    an
+                                    offline-first catalog of 60+ recipes, enabling instant ingredient matching,
+                                    client-side
+                                    filtering, and CSV/JSON export.
+                                </p>
+                                <div class="text-xs text-text-muted mb-6 space-y-1.5">
+                                    <p><strong class="text-foreground">Problem:</strong> Spotty kitchen internet
+                                        connections
+                                        and
+                                        strict API limits cause recipe discovery apps to crash.</p>
+                                    <p><strong class="text-foreground">Solution:</strong> Circuit-breaker pattern
+                                        failing
+                                        over
+                                        seamlessly to an offline embedded relational catalog.</p>
+                                </div>
+                                <div class="flex flex-wrap gap-2 mb-8">
+                                    <span
+                                        class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">JavaScript
+                                        ES6+</span>
+                                    <span
+                                        class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">HTML5</span>
+                                    <span
+                                        class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">CSS3</span>
+                                    <span
+                                        class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">Spoonacular
+                                        API</span>
+                                    <span
+                                        class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">Offline-First</span>
+                                </div>
+                                <div class="flex flex-wrap gap-4">
+                                    <a class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md text-sm hover:opacity-90 transition-all inline-flex items-center gap-1.5"
+                                        href="https://vedansh-harish-ail.github.io/Smart-Recipe-Generator/"
+                                        target="_blank" rel="noopener noreferrer">
+                                        <span>Live Demo</span> <span
+                                            class="material-symbols-outlined text-sm">north_east</span>
+                                    </a>
+                                    <a class="border border-border-subtle bg-surface-container text-foreground px-6 py-2.5 rounded-full font-label-md text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors inline-flex items-center gap-1.5"
+                                        href="projects/smart-recipe-generator/index.html">
+                                        <span>Case Study &amp; Architecture</span> <span
+                                            class="material-symbols-outlined text-sm">arrow_forward</span>
+                                    </a>
+                                </div>
                             </div>
-                            <h3 class="font-playfair text-3xl md:text-4xl mb-4 text-foreground font-bold">A² Kitchen:
-                                Smart
-                                Recipe Generator</h3>
-                            <p class="text-text-muted font-body-lg mb-4 leading-relaxed">
-                                A responsive culinary recommendation web app that integrates Spoonacular REST API with
-                                an
-                                offline-first catalog of 60+ recipes, enabling instant ingredient matching, client-side
-                                filtering, and CSV/JSON export.
-                            </p>
-                            <div class="text-xs text-text-muted mb-6 space-y-1.5">
-                                <p><strong class="text-foreground">Problem:</strong> Spotty kitchen internet connections
-                                    and
-                                    strict API limits cause recipe discovery apps to crash.</p>
-                                <p><strong class="text-foreground">Solution:</strong> Circuit-breaker pattern failing
-                                    over
-                                    seamlessly to an offline embedded relational catalog.</p>
+                            <div class="lg:w-1/2 order-1 lg:order-2 w-full">
+                                <div
+                                    class="aspect-[16/10] overflow-hidden luxury-border bg-surface-container shadow-xl hover-lift border border-border-subtle">
+                                    <img class="w-full h-full object-cover" src="assets/project2.png"
+                                        alt="A2 Kitchen Smart Recipe Generator interface screenshot" loading="lazy"
+                                        width="1024" height="487" />
+                                </div>
                             </div>
-                            <div class="flex flex-wrap gap-2 mb-8">
-                                <span
-                                    class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">JavaScript
-                                    ES6+</span>
-                                <span
-                                    class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">HTML5</span>
-                                <span
-                                    class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">CSS3</span>
-                                <span
-                                    class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">Spoonacular
-                                    API</span>
-                                <span
-                                    class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">Offline-First</span>
-                            </div>
-                            <div class="flex flex-wrap gap-4">
-                                <a class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md text-sm hover:opacity-90 transition-all inline-flex items-center gap-1.5"
-                                    href="https://vedansh-harish-ail.github.io/Smart-Recipe-Generator/" target="_blank"
-                                    rel="noopener noreferrer">
-                                    <span>Live Demo</span> <span
-                                        class="material-symbols-outlined text-sm">north_east</span>
-                                </a>
-                                <a class="border border-border-subtle bg-surface-container text-foreground px-6 py-2.5 rounded-full font-label-md text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors inline-flex items-center gap-1.5"
-                                    href="projects/smart-recipe-generator/index.html">
-                                    <span>Case Study &amp; Architecture</span> <span
-                                        class="material-symbols-outlined text-sm">arrow_forward</span>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="lg:w-1/2 order-1 lg:order-2 w-full">
-                            <div
-                                class="aspect-[16/10] overflow-hidden luxury-border bg-surface-container shadow-xl hover-lift border border-border-subtle">
-                                <img class="w-full h-full object-cover" src="assets/project2.png"
-                                    alt="A2 Kitchen Smart Recipe Generator interface screenshot" loading="lazy"
-                                    width="1024" height="487" />
-                            </div>
-                        </div>
-                    </article>
+                        </article>
 
-                    <!-- Project 4: Resume Builder -->
-                    <article
-                        class="flex flex-col lg:flex-row-reverse gap-12 lg:gap-16 items-center reveal reveal-fade-up">
-                        <div class="lg:w-1/2 order-2 lg:order-1">
-                            <div class="flex items-center gap-4 mb-4">
-                                <span class="font-label-sm text-text-muted tracking-widest font-semibold">04</span>
-                                <div class="h-[1px] w-8 bg-border-subtle"></div>
-                                <span
-                                    class="font-label-sm text-text-muted uppercase tracking-wider font-semibold">Productivity
-                                    &amp; Privacy</span>
-                                <span
-                                    class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300">Live</span>
+                        <!-- Project 4: Resume Builder -->
+                        <article
+                            class="flex flex-col lg:flex-row-reverse gap-12 lg:gap-16 items-center reveal reveal-fade-up">
+                            <div class="lg:w-1/2 order-2 lg:order-1">
+                                <div class="flex items-center gap-4 mb-4">
+                                    <span class="font-label-sm text-text-muted tracking-widest font-semibold">04</span>
+                                    <div class="h-[1px] w-8 bg-border-subtle"></div>
+                                    <span
+                                        class="font-label-sm text-text-muted uppercase tracking-wider font-semibold">Productivity
+                                        &amp; Privacy</span>
+                                    <span
+                                        class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300">Live</span>
+                                </div>
+                                <h3 class="font-playfair text-3xl md:text-4xl mb-4 text-foreground font-bold">
+                                    ResumeCraft —
+                                    ATS
+                                    Resume Builder</h3>
+                                <p class="text-text-muted font-body-lg mb-4 leading-relaxed">
+                                    A browser-based dynamic resume generator that provides live real-time split-pane
+                                    rendering,
+                                    Mozilla PDF.js parsing for importing existing documents, and instant vector PDF
+                                    export
+                                    adhering strictly to Harvard ATS parsing standards.
+                                </p>
+                                <div class="text-xs text-text-muted mb-6 space-y-1.5">
+                                    <p><strong class="text-foreground">Problem:</strong> Commercial resume builders lock
+                                        downloads behind paywalls and monetize user data.</p>
+                                    <p><strong class="text-foreground">Solution:</strong> 100% client-side execution
+                                        with
+                                        localStorage persistence and instantaneous vector PDF generation.</p>
+                                </div>
+                                <div class="flex flex-wrap gap-2 mb-8">
+                                    <span
+                                        class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">JavaScript</span>
+                                    <span
+                                        class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">Tailwind
+                                        CSS</span>
+                                    <span
+                                        class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">Mozilla
+                                        PDF.js</span>
+                                    <span
+                                        class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">ATS
+                                        Standard</span>
+                                    <span
+                                        class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">Client-Side
+                                        Privacy</span>
+                                </div>
+                                <div class="flex flex-wrap gap-4">
+                                    <a class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md text-sm hover:opacity-90 transition-all inline-flex items-center gap-1.5"
+                                        href="https://vedansh-harish-ail.github.io/resume-builder/" target="_blank"
+                                        rel="noopener noreferrer">
+                                        <span>Live Builder</span> <span
+                                            class="material-symbols-outlined text-sm">north_east</span>
+                                    </a>
+                                    <a class="border border-border-subtle bg-surface-container text-foreground px-6 py-2.5 rounded-full font-label-md text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors inline-flex items-center gap-1.5"
+                                        href="projects/resume-builder/index.html">
+                                        <span>Case Study &amp; Architecture</span> <span
+                                            class="material-symbols-outlined text-sm">arrow_forward</span>
+                                    </a>
+                                </div>
                             </div>
-                            <h3 class="font-playfair text-3xl md:text-4xl mb-4 text-foreground font-bold">ResumeCraft —
-                                ATS
-                                Resume Builder</h3>
-                            <p class="text-text-muted font-body-lg mb-4 leading-relaxed">
-                                A browser-based dynamic resume generator that provides live real-time split-pane
-                                rendering,
-                                Mozilla PDF.js parsing for importing existing documents, and instant vector PDF export
-                                adhering strictly to Harvard ATS parsing standards.
-                            </p>
-                            <div class="text-xs text-text-muted mb-6 space-y-1.5">
-                                <p><strong class="text-foreground">Problem:</strong> Commercial resume builders lock
-                                    downloads behind paywalls and monetize user data.</p>
-                                <p><strong class="text-foreground">Solution:</strong> 100% client-side execution with
-                                    localStorage persistence and instantaneous vector PDF generation.</p>
+                            <div class="lg:w-1/2 order-1 lg:order-2 w-full">
+                                <div
+                                    class="aspect-[16/10] overflow-hidden luxury-border bg-surface-container shadow-xl hover-lift border border-border-subtle">
+                                    <img class="w-full h-full object-cover" src="assets/project4.png"
+                                        alt="Resume Builder live split-pane interface screenshot" loading="lazy"
+                                        width="1024" height="1024" />
+                                </div>
                             </div>
-                            <div class="flex flex-wrap gap-2 mb-8">
-                                <span
-                                    class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">JavaScript</span>
-                                <span
-                                    class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">Tailwind
-                                    CSS</span>
-                                <span
-                                    class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">Mozilla
-                                    PDF.js</span>
-                                <span
-                                    class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">ATS
-                                    Standard</span>
-                                <span
-                                    class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">Client-Side
-                                    Privacy</span>
-                            </div>
-                            <div class="flex flex-wrap gap-4">
-                                <a class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md text-sm hover:opacity-90 transition-all inline-flex items-center gap-1.5"
-                                    href="https://vedansh-harish-ail.github.io/resume-builder/" target="_blank"
-                                    rel="noopener noreferrer">
-                                    <span>Live Builder</span> <span
-                                        class="material-symbols-outlined text-sm">north_east</span>
-                                </a>
-                                <a class="border border-border-subtle bg-surface-container text-foreground px-6 py-2.5 rounded-full font-label-md text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors inline-flex items-center gap-1.5"
-                                    href="projects/resume-builder/index.html">
-                                    <span>Case Study &amp; Architecture</span> <span
-                                        class="material-symbols-outlined text-sm">arrow_forward</span>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="lg:w-1/2 order-1 lg:order-2 w-full">
-                            <div
-                                class="aspect-[16/10] overflow-hidden luxury-border bg-surface-container shadow-xl hover-lift border border-border-subtle">
-                                <img class="w-full h-full object-cover" src="assets/project4.png"
-                                    alt="Resume Builder live split-pane interface screenshot" loading="lazy"
-                                    width="1024" height="1024" />
-                            </div>
-                        </div>
-                    </article>
+                        </article>
 
-                    <!-- Project 5: News Scraper -->
-                    <article class="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center reveal reveal-fade-up">
-                        <div class="lg:w-1/2 order-2 lg:order-1">
-                            <div class="flex items-center gap-4 mb-4">
-                                <span class="font-label-sm text-text-muted tracking-widest font-semibold">05</span>
-                                <div class="h-[1px] w-8 bg-border-subtle"></div>
-                                <span class="font-label-sm text-text-muted uppercase tracking-wider font-semibold">Data
-                                    Pipeline &amp; Web Scraping</span>
-                                <span
-                                    class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300">Live</span>
+                        <!-- Project 5: News Scraper -->
+                        <article class="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center reveal reveal-fade-up">
+                            <div class="lg:w-1/2 order-2 lg:order-1">
+                                <div class="flex items-center gap-4 mb-4">
+                                    <span class="font-label-sm text-text-muted tracking-widest font-semibold">05</span>
+                                    <div class="h-[1px] w-8 bg-border-subtle"></div>
+                                    <span
+                                        class="font-label-sm text-text-muted uppercase tracking-wider font-semibold">Data
+                                        Pipeline &amp; Web Scraping</span>
+                                    <span
+                                        class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300">Live</span>
+                                </div>
+                                <h3 class="font-playfair text-3xl md:text-4xl mb-4 text-foreground font-bold">Automated
+                                    News
+                                    Scraper</h3>
+                                <p class="text-text-muted font-body-lg mb-4 leading-relaxed">
+                                    An automated web curation engine that extracts, classifies, and summarizes real-time
+                                    headlines across multiple publications into a distraction-free reader dashboard
+                                    using
+                                    Python, BeautifulSoup, and Flask.
+                                </p>
+                                <div class="text-xs text-text-muted mb-6 space-y-1.5">
+                                    <p><strong class="text-foreground">Problem:</strong> Commercial news portals are
+                                        overloaded
+                                        with tracking scripts, intrusive banners, and paywalls.</p>
+                                    <p><strong class="text-foreground">Solution:</strong> Automated background parsing,
+                                        sanitization, and clean categorization into a high-speed reader feed.</p>
+                                </div>
+                                <div class="flex flex-wrap gap-2 mb-8">
+                                    <span
+                                        class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">Python</span>
+                                    <span
+                                        class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">BeautifulSoup</span>
+                                    <span
+                                        class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">Flask</span>
+                                    <span
+                                        class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">Web
+                                        Scraping</span>
+                                    <span
+                                        class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">Data
+                                        Sanitization</span>
+                                </div>
+                                <div class="flex flex-wrap gap-4">
+                                    <a class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md text-sm hover:opacity-90 transition-all inline-flex items-center gap-1.5"
+                                        href="https://news-scraper-q3y3.onrender.com" target="_blank"
+                                        rel="noopener noreferrer">
+                                        <span>Live Deployment</span> <span
+                                            class="material-symbols-outlined text-sm">north_east</span>
+                                    </a>
+                                    <a class="border border-border-subtle bg-surface-container text-foreground px-6 py-2.5 rounded-full font-label-md text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors inline-flex items-center gap-1.5"
+                                        href="projects/news-scraper/index.html">
+                                        <span>Case Study &amp; Architecture</span> <span
+                                            class="material-symbols-outlined text-sm">arrow_forward</span>
+                                    </a>
+                                </div>
                             </div>
-                            <h3 class="font-playfair text-3xl md:text-4xl mb-4 text-foreground font-bold">Automated News
-                                Scraper</h3>
-                            <p class="text-text-muted font-body-lg mb-4 leading-relaxed">
-                                An automated web curation engine that extracts, classifies, and summarizes real-time
-                                headlines across multiple publications into a distraction-free reader dashboard using
-                                Python, BeautifulSoup, and Flask.
-                            </p>
-                            <div class="text-xs text-text-muted mb-6 space-y-1.5">
-                                <p><strong class="text-foreground">Problem:</strong> Commercial news portals are
-                                    overloaded
-                                    with tracking scripts, intrusive banners, and paywalls.</p>
-                                <p><strong class="text-foreground">Solution:</strong> Automated background parsing,
-                                    sanitization, and clean categorization into a high-speed reader feed.</p>
+                            <div class="lg:w-1/2 order-1 lg:order-2 w-full">
+                                <div
+                                    class="aspect-[16/10] overflow-hidden luxury-border bg-surface-container shadow-xl hover-lift border border-border-subtle">
+                                    <img class="w-full h-full object-cover" src="assets/project5.png"
+                                        alt="News Scraper dashboard interface screenshot" loading="lazy" width="1024"
+                                        height="808" />
+                                </div>
                             </div>
-                            <div class="flex flex-wrap gap-2 mb-8">
-                                <span
-                                    class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">Python</span>
-                                <span
-                                    class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">BeautifulSoup</span>
-                                <span
-                                    class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">Flask</span>
-                                <span
-                                    class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">Web
-                                    Scraping</span>
-                                <span
-                                    class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">Data
-                                    Sanitization</span>
-                            </div>
-                            <div class="flex flex-wrap gap-4">
-                                <a class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md text-sm hover:opacity-90 transition-all inline-flex items-center gap-1.5"
-                                    href="https://news-scraper-q3y3.onrender.com" target="_blank"
-                                    rel="noopener noreferrer">
-                                    <span>Live Deployment</span> <span
-                                        class="material-symbols-outlined text-sm">north_east</span>
-                                </a>
-                                <a class="border border-border-subtle bg-surface-container text-foreground px-6 py-2.5 rounded-full font-label-md text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors inline-flex items-center gap-1.5"
-                                    href="projects/news-scraper/index.html">
-                                    <span>Case Study &amp; Architecture</span> <span
-                                        class="material-symbols-outlined text-sm">arrow_forward</span>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="lg:w-1/2 order-1 lg:order-2 w-full">
-                            <div
-                                class="aspect-[16/10] overflow-hidden luxury-border bg-surface-container shadow-xl hover-lift border border-border-subtle">
-                                <img class="w-full h-full object-cover" src="assets/project5.png"
-                                    alt="News Scraper dashboard interface screenshot" loading="lazy" width="1024"
-                                    height="808" />
-                            </div>
-                        </div>
-                    </article>
+                        </article>
 
+                    </div>
                 </div>
 
                 <!-- Freelance & Client Solutions Showcase (vha.lokh) -->
@@ -2686,6 +2707,27 @@
                 }
             });
         });
+        // Mobile "View More Projects" in-place expansion
+        const viewMoreBtn = document.getElementById('view-more-projects-btn');
+        const viewMoreWrap = document.getElementById('view-more-projects-wrap');
+        const moreProjects = document.getElementById('more-projects');
+
+        if (viewMoreBtn && moreProjects) {
+            viewMoreBtn.addEventListener('click', () => {
+                // 1. Show Projects 3, 4, and 5 in place
+                moreProjects.classList.remove('hidden');
+
+                // 2. Hide the "View More Projects" button
+                if (viewMoreWrap) {
+                    viewMoreWrap.classList.add('hidden');
+                }
+
+                // 3. Tell GSAP ScrollTrigger to recalculate page height & reveal animations
+                if (typeof ScrollTrigger !== 'undefined') {
+                    ScrollTrigger.refresh();
+                }
+            });
+        }
     </script>
 </body>
 
