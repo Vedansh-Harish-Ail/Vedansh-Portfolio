@@ -14,7 +14,7 @@
 - **Production URL:** [https://vedansh-portfolio-beta.vercel.app/](https://vedansh-portfolio-beta.vercel.app/)
 - **AI Summary Resource:** [/llms.txt](https://vedansh-portfolio-beta.vercel.app/llms.txt)
 - **Sitemap:** [/sitemap.xml](https://vedansh-portfolio-beta.vercel.app/sitemap.xml)
-- **Active Resume:** [Download 1-Page ATS Resume](https://vedansh-portfolio-beta.vercel.app/assets/Resume_Vedansh_Harish_Ail_22.pdf)
+- **Active Resume:** [Download 1-Page ATS Resume](https://vedansh-portfolio-beta.vercel.app/assets/Vedansh_Harish_Ail_FullStack_Resume.pdf)
 
 ---
 
