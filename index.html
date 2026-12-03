@@ -604,6 +604,115 @@
             clip: auto;
             white-space: normal;
         }
+
+        /* Animated Color-Inverting Buttons */
+        .btn-animate {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            transition: color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .btn-animate::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            transform: translateY(105%);
+            transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+            border-radius: inherit;
+        }
+
+        .btn-animate:hover::before,
+        .btn-animate:focus-visible::before {
+            transform: translateY(0);
+        }
+
+        .btn-animate:hover,
+        .btn-animate:focus-visible {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px -6px rgba(72, 51, 42, 0.22);
+        }
+
+        .btn-animate:hover .material-symbols-outlined,
+        .btn-animate:focus-visible .material-symbols-outlined {
+            color: inherit !important;
+        }
+
+        .btn-animate:active {
+            transform: translateY(0) scale(0.97);
+        }
+
+        /* Brown -> White on hover (inverts in dark mode too) */
+        .btn-invert-brown {
+            background-color: #48332a;
+            color: #ffffff;
+            border: 1px solid #48332a;
+        }
+
+        .btn-invert-brown::before {
+            background-color: #ffffff;
+        }
+
+        .btn-invert-brown:hover,
+        .btn-invert-brown:focus-visible {
+            color: #48332a !important;
+            border-color: #48332a !important;
+        }
+
+        .dark .btn-invert-brown {
+            background-color: #e4d5c7;
+            color: #2d1d16;
+            border-color: #e4d5c7;
+        }
+
+        .dark .btn-invert-brown::before {
+            background-color: #2d1d16;
+        }
+
+        .dark .btn-invert-brown:hover,
+        .dark .btn-invert-brown:focus-visible {
+            color: #e4d5c7 !important;
+            border-color: #e4d5c7 !important;
+            box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.45);
+        }
+
+        /* White/Light -> Brown on hover (inverts in dark mode too) */
+        .btn-invert-light {
+            background-color: #ffffff;
+            color: #48332a;
+            border: 1px solid rgba(72, 51, 42, 0.28);
+        }
+
+        .btn-invert-light::before {
+            background-color: #48332a;
+        }
+
+        .btn-invert-light:hover,
+        .btn-invert-light:focus-visible {
+            color: #ffffff !important;
+            border-color: #48332a !important;
+        }
+
+        .dark .btn-invert-light {
+            background-color: #222222;
+            color: #eeeeee;
+            border-color: rgba(255, 224, 194, 0.35);
+        }
+
+        .dark .btn-invert-light::before {
+            background-color: #e4d5c7;
+        }
+
+        .dark .btn-invert-light:hover,
+        .dark .btn-invert-light:focus-visible {
+            color: #2d1d16 !important;
+            border-color: #e4d5c7 !important;
+            box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.45);
+        }
     </style>
 
     <!-- Schema.org JSON-LD Structured Data -->
@@ -760,7 +869,7 @@
 
             <!-- Connect CTA Button -->
             <a href="#direct-contact"
-                class="bg-[#48332a] dark:bg-[#d8c3b5] text-[#fbf8f4] dark:text-[#2d1d16] px-4 py-1.5 rounded-full font-medium text-xs hover:opacity-90 transition-all duration-200 inline-flex items-center gap-1 shadow-sm whitespace-nowrap">
+                class="btn-animate btn-invert-brown px-4 py-1.5 rounded-full font-medium text-xs inline-flex items-center gap-1 shadow-sm whitespace-nowrap">
                 <span>Connect</span>
                 <span class="material-symbols-outlined text-xs">chevron_right</span>
             </a>
@@ -860,12 +969,12 @@
                         <!-- Primary Action Buttons -->
                         <div class="flex flex-wrap gap-3.5 hero-buttons items-center mb-6">
                             <a href="#work"
-                                class="bg-[#48332a] text-[#faf7f2] hover:bg-[#38261e] dark:bg-[#e4d5c7] dark:text-[#2d1d16] px-6 py-3 rounded-full font-medium text-sm inline-flex items-center gap-2 shadow-md hover:scale-105 transition-all duration-300">
+                                class="btn-animate btn-invert-brown px-6 py-3 rounded-full font-medium text-sm inline-flex items-center gap-2 shadow-md">
                                 <span>View Projects</span>
                                 <span class="material-symbols-outlined text-sm">arrow_downward</span>
                             </a>
                             <a href="#freelance"
-                                class="border border-[#644a40]/40 dark:border-primary/40 bg-surface-container text-foreground px-6 py-3 rounded-full font-medium text-sm hover:bg-stone-100 dark:hover:bg-stone-800 hover:scale-105 transition-all duration-300 inline-flex items-center gap-2 group"
+                                class="btn-animate btn-invert-light px-6 py-3 rounded-full font-medium text-sm inline-flex items-center gap-2 shadow-sm group"
                                 title="Scroll down to Freelance &amp; vha.lokh showcase">
                                 <span class="material-symbols-outlined text-sm text-primary">design_services</span>
                                 <span>Freelance Services</span>
@@ -873,12 +982,12 @@
                                     class="material-symbols-outlined text-sm group-hover:translate-y-0.5 transition-transform">arrow_downward</span>
                             </a>
                             <a href="assets/Vedansh_Harish_Ail_FullStack_Resume.pdf" download="Vedansh_Harish_Ail_FullStack_Resume.pdf"
-                                class="border border-stone-300 dark:border-stone-700 bg-white/70 dark:bg-stone-800/70 text-stone-800 dark:text-stone-200 hover:bg-white dark:hover:bg-stone-800 px-6 py-3 rounded-full font-medium text-sm inline-flex items-center gap-2 shadow-sm hover:scale-105 transition-all duration-300">
+                                class="btn-animate btn-invert-light px-6 py-3 rounded-full font-medium text-sm inline-flex items-center gap-2 shadow-sm">
                                 <span>Download Resume</span>
                                 <span class="material-symbols-outlined text-sm">download</span>
                             </a>
                             <a href="#direct-contact"
-                                class="border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-300 hover:text-foreground px-6 py-3 rounded-full font-medium text-sm hover:bg-surface-container transition-colors inline-flex items-center gap-2">
+                                class="btn-animate btn-invert-light px-6 py-3 rounded-full font-medium text-sm inline-flex items-center gap-2 shadow-sm">
                                 <span>Contact Me</span>
                                 <span class="material-symbols-outlined text-sm">mail</span>
                             </a>
@@ -1246,13 +1355,13 @@
                                     class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">Ethers.js</span>
                             </div>
                             <div class="flex flex-wrap gap-4">
-                                <a class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md text-sm hover:opacity-90 transition-all inline-flex items-center gap-1.5"
+                                <a class="btn-animate btn-invert-brown px-6 py-2.5 rounded-full font-label-md text-sm inline-flex items-center gap-1.5 shadow-sm"
                                     href="https://agrochain-i6zh.onrender.com/" target="_blank"
                                     rel="noopener noreferrer">
                                     <span>Live Demo</span> <span
                                         class="material-symbols-outlined text-sm">north_east</span>
                                 </a>
-                                <a class="border border-border-subtle bg-surface-container text-foreground px-6 py-2.5 rounded-full font-label-md text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors inline-flex items-center gap-1.5"
+                                <a class="btn-animate btn-invert-light px-6 py-2.5 rounded-full font-label-md text-sm inline-flex items-center gap-1.5 shadow-sm"
                                     href="projects/agrochain/index.html">
                                     <span>Case Study &amp; Architecture</span> <span
                                         class="material-symbols-outlined text-sm">arrow_forward</span>
@@ -1309,13 +1418,13 @@
                                     class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">RBAC</span>
                             </div>
                             <div class="flex flex-wrap gap-4">
-                                <a class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md text-sm hover:opacity-90 transition-all inline-flex items-center gap-1.5"
+                                <a class="btn-animate btn-invert-brown px-6 py-2.5 rounded-full font-label-md text-sm inline-flex items-center gap-1.5 shadow-sm"
                                     href="https://public-issue-reporting-portal.vercel.app/" target="_blank"
                                     rel="noopener noreferrer">
                                     <span>Live Portal</span> <span
                                         class="material-symbols-outlined text-sm">north_east</span>
                                 </a>
-                                <a class="border border-border-subtle bg-surface-container text-foreground px-6 py-2.5 rounded-full font-label-md text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors inline-flex items-center gap-1.5"
+                                <a class="btn-animate btn-invert-light px-6 py-2.5 rounded-full font-label-md text-sm inline-flex items-center gap-1.5 shadow-sm"
                                     href="projects/meri-panchayat/index.html">
                                     <span>Case Study &amp; Architecture</span> <span
                                         class="material-symbols-outlined text-sm">arrow_forward</span>
@@ -1333,7 +1442,7 @@
                     </article>
                     <div id="view-more-projects-wrap" class="flex justify-center lg:hidden">
                         <button id="view-more-projects-btn" type="button"
-                            class="px-8 py-3.5 border border-border-subtle bg-surface-container text-foreground rounded-full font-label-md text-sm hover:bg-primary hover:text-on-primary transition-all duration-300 inline-flex items-center gap-2 shadow-sm">
+                            class="btn-animate btn-invert-light px-8 py-3.5 rounded-full font-label-md text-sm inline-flex items-center gap-2 shadow-sm">
                             <span>View More Projects</span>
                             <span class="material-symbols-outlined text-sm">expand_more</span>
                         </button>
@@ -1389,13 +1498,13 @@
                                         class="px-3.5 py-1 border border-border-subtle rounded-full text-xs font-medium text-text-muted">Offline-First</span>
                                 </div>
                                 <div class="flex flex-wrap gap-4">
-                                    <a class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md text-sm hover:opacity-90 transition-all inline-flex items-center gap-1.5"
+                                    <a class="btn-animate btn-invert-brown px-6 py-2.5 rounded-full font-label-md text-sm inline-flex items-center gap-1.5 shadow-sm"
                                         href="https://vedansh-harish-ail.github.io/Smart-Recipe-Generator/"
                                         target="_blank" rel="noopener noreferrer">
                                         <span>Live Demo</span> <span
                                             class="material-symbols-outlined text-sm">north_east</span>
                                     </a>
-                                    <a class="border border-border-subtle bg-surface-container text-foreground px-6 py-2.5 rounded-full font-label-md text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors inline-flex items-center gap-1.5"
+                                    <a class="btn-animate btn-invert-light px-6 py-2.5 rounded-full font-label-md text-sm inline-flex items-center gap-1.5 shadow-sm"
                                         href="projects/smart-recipe-generator/index.html">
                                         <span>Case Study &amp; Architecture</span> <span
                                             class="material-symbols-outlined text-sm">arrow_forward</span>
@@ -1460,13 +1569,13 @@
                                         Privacy</span>
                                 </div>
                                 <div class="flex flex-wrap gap-4">
-                                    <a class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md text-sm hover:opacity-90 transition-all inline-flex items-center gap-1.5"
+                                    <a class="btn-animate btn-invert-brown px-6 py-2.5 rounded-full font-label-md text-sm inline-flex items-center gap-1.5 shadow-sm"
                                         href="https://vedansh-harish-ail.github.io/resume-builder/" target="_blank"
                                         rel="noopener noreferrer">
                                         <span>Live Builder</span> <span
                                             class="material-symbols-outlined text-sm">north_east</span>
                                     </a>
-                                    <a class="border border-border-subtle bg-surface-container text-foreground px-6 py-2.5 rounded-full font-label-md text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors inline-flex items-center gap-1.5"
+                                    <a class="btn-animate btn-invert-light px-6 py-2.5 rounded-full font-label-md text-sm inline-flex items-center gap-1.5 shadow-sm"
                                         href="projects/resume-builder/index.html">
                                         <span>Case Study &amp; Architecture</span> <span
                                             class="material-symbols-outlined text-sm">arrow_forward</span>
@@ -1526,13 +1635,13 @@
                                         Sanitization</span>
                                 </div>
                                 <div class="flex flex-wrap gap-4">
-                                    <a class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md text-sm hover:opacity-90 transition-all inline-flex items-center gap-1.5"
+                                    <a class="btn-animate btn-invert-brown px-6 py-2.5 rounded-full font-label-md text-sm inline-flex items-center gap-1.5 shadow-sm"
                                         href="https://news-scraper-q3y3.onrender.com" target="_blank"
                                         rel="noopener noreferrer">
                                         <span>Live Deployment</span> <span
                                             class="material-symbols-outlined text-sm">north_east</span>
                                     </a>
-                                    <a class="border border-border-subtle bg-surface-container text-foreground px-6 py-2.5 rounded-full font-label-md text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors inline-flex items-center gap-1.5"
+                                    <a class="btn-animate btn-invert-light px-6 py-2.5 rounded-full font-label-md text-sm inline-flex items-center gap-1.5 shadow-sm"
                                         href="projects/news-scraper/index.html">
                                         <span>Case Study &amp; Architecture</span> <span
                                             class="material-symbols-outlined text-sm">arrow_forward</span>
@@ -1601,13 +1710,13 @@
                         </div>
                         <div class="flex flex-col sm:flex-row lg:flex-col gap-3.5 w-full sm:w-auto flex-shrink-0">
                             <a href="https://vhalokh.vercel.app" target="_blank" rel="noopener noreferrer"
-                                class="px-8 py-3.5 bg-primary text-on-primary rounded-full font-label-md text-sm hover:scale-105 transition-all duration-300 inline-flex items-center justify-center gap-2 text-center group shadow-md">
+                                class="btn-animate btn-invert-brown px-8 py-3.5 rounded-full font-label-md text-sm inline-flex items-center justify-center gap-2 text-center group shadow-md">
                                 <span>Explore vha.lokh Projects</span>
                                 <span
                                     class="material-symbols-outlined text-sm group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">north_east</span>
                             </a>
                             <a href="#direct-contact"
-                                class="px-8 py-3.5 border border-[#644a40]/40 dark:border-primary/40 bg-surface-container text-foreground rounded-full font-label-md text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors inline-flex items-center justify-center gap-2 text-center">
+                                class="btn-animate btn-invert-light px-8 py-3.5 rounded-full font-label-md text-sm inline-flex items-center justify-center gap-2 text-center shadow-sm">
                                 <span>Inquire for Freelance</span>
                                 <span class="material-symbols-outlined text-sm">mail</span>
                             </a>
@@ -1630,7 +1739,7 @@
                         my GitHub.
                     </p>
                     <a href="https://github.com/Vedansh-Harish-Ail" target="_blank" rel="noopener noreferrer"
-                        class="px-8 py-3.5 border border-border-subtle rounded-full font-label-md text-sm text-foreground hover:bg-primary hover:text-on-primary transition-all duration-300 inline-flex items-center gap-2">
+                        class="btn-animate btn-invert-light px-8 py-3.5 rounded-full font-label-md text-sm inline-flex items-center gap-2 shadow-sm">
                         <span>View GitHub Repositories</span>
                         <span class="material-symbols-outlined text-sm">north_east</span>
                     </a>
@@ -2212,12 +2321,12 @@
                         </div>
                         <div class="flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto">
                             <a href="assets/Vedansh_Harish_Ail_FullStack_Resume.pdf" download="Vedansh_Harish_Ail_FullStack_Resume.pdf"
-                                class="bg-primary text-on-primary px-8 py-4 rounded-luxury font-label-md text-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-md">
+                                class="btn-animate btn-invert-brown px-8 py-4 rounded-luxury font-label-md text-sm flex items-center justify-center gap-2 shadow-md">
                                 <span>Download PDF</span>
                                 <span class="material-symbols-outlined text-sm">download</span>
                             </a>
                             <a href="assets/Vedansh_Harish_Ail_FullStack_Resume.pdf" target="_blank" rel="noopener noreferrer"
-                                class="border border-border-subtle bg-surface-container-low text-foreground px-8 py-4 rounded-luxury font-label-md text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors flex items-center justify-center gap-2">
+                                class="btn-animate btn-invert-light px-8 py-4 rounded-luxury font-label-md text-sm flex items-center justify-center gap-2 shadow-sm">
                                 <span>View Resume</span>
                                 <span class="material-symbols-outlined text-sm">open_in_new</span>
                             </a>
@@ -2319,7 +2428,7 @@
 
                                 <div class="flex flex-col items-center justify-center">
                                     <button id="submit-btn"
-                                        class="w-full bg-primary text-on-primary py-4 px-8 rounded-luxury font-label-md text-sm hover:opacity-90 transition-all duration-300 flex items-center justify-center gap-2"
+                                        class="btn-animate btn-invert-brown w-full py-4 px-8 rounded-luxury font-label-md text-sm flex items-center justify-center gap-2 shadow-md"
                                         type="submit">
                                         <span>Send Message</span>
                                         <span class="material-symbols-outlined text-sm">send</span>
@@ -2368,12 +2477,12 @@
                         India.
                     </p>
                     <div class="flex flex-wrap gap-4">
-                        <a class="bg-primary text-on-primary px-6 py-3 rounded-full font-label-md text-sm hover:opacity-90 transition-opacity inline-flex items-center gap-2"
+                        <a class="btn-animate btn-invert-brown px-6 py-3 rounded-full font-label-md text-sm inline-flex items-center gap-2 shadow-md"
                             href="mailto:ailvedansh@gmail.com">
                             <span>Email Directly</span>
                             <span class="material-symbols-outlined text-sm">north_east</span>
                         </a>
-                        <a class="border border-border-subtle bg-surface-container text-foreground px-6 py-3 rounded-full font-label-md text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
+                        <a class="btn-animate btn-invert-light px-6 py-3 rounded-full font-label-md text-sm inline-flex items-center justify-center shadow-sm"
                             href="assets/Vedansh_Harish_Ail_FullStack_Resume.pdf" download="Vedansh_Harish_Ail_FullStack_Resume.pdf">
                             Download Resume
                         </a>
@@ -2662,7 +2771,7 @@
                         // Reset button back to normal after 7 seconds so they can submit again if desired
                         setTimeout(() => {
                             if (submitBtn) {
-                                submitBtn.className = "w-full bg-primary text-on-primary py-4 px-8 rounded-luxury font-label-md text-sm hover:opacity-90 transition-all duration-300 flex items-center justify-center gap-2";
+                                submitBtn.className = "btn-animate btn-invert-brown w-full py-4 px-8 rounded-luxury font-label-md text-sm flex items-center justify-center gap-2 shadow-md";
                                 submitBtn.innerHTML = '<span>Send Message</span> <span class="material-symbols-outlined text-sm">send</span>';
                                 submitBtn.disabled = false;
                             }
