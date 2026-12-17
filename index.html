@@ -17,6 +17,7 @@
     <link rel="canonical" href="https://vedansh-portfolio-beta.vercel.app/" />
     <link rel="icon" type="image/png" href="assets/favicon.png" />
     <link rel="apple-touch-icon" href="assets/favicon.png" />
+    <link rel="preload" as="image" href="assets/mcu/hero-comic-bg.jpg" fetchpriority="high" />
 
 
     <!-- Open Graph / Facebook / LinkedIn -->
@@ -61,7 +62,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Inter:wght@100..900&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap"
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Inter:wght@100..900&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Teko:wght@600;700&amp;display=swap"
         rel="stylesheet" />
     <link
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
@@ -122,10 +123,14 @@
                         "luxury": "2.5rem"
                     },
                     fontFamily: {
-                        "headline-lg": ["Newsreader", "serif"],
-                        "headline-xl": ["Newsreader", "serif"],
+                        "headline-lg": ["StrangeSerif", "Newsreader", "serif"],
+                        "headline-xl": ["StrangeSerif", "Newsreader", "serif"],
                         "playfair": ["Playfair Display", "serif"],
-                        "label-sm": ["Inter", "sans-serif"],
+                        "strange": ["StrangeSerif", "Playfair Display", "serif"],
+                        "marvel": ["MarvelCondensed", "Inter", "sans-serif"],
+                        "stark": ["StarkTech", "Inter", "sans-serif"],
+                        "witch": ["WitchMire", "Playfair Display", "serif"],
+                        "label-sm": ["MarvelCondensed", "Inter", "sans-serif"],
                         "label-md": ["Inter", "sans-serif"],
                         "body-sm": ["Inter", "sans-serif"],
                         "body-md": ["Inter", "sans-serif"],
@@ -138,26 +143,58 @@
 
     <!-- Core Theme & Visual Identity Styles -->
     <style>
+        @font-face {
+            font-family: 'MarvelCondensed';
+            src: url('assets/fonts/FerretFaceCondensed.otf') format('opentype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'StrangeSerif';
+            src: url('assets/fonts/Neo.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'StarkTech';
+            src: url('assets/fonts/GoodTimes.otf') format('opentype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'WitchMire';
+            src: url('assets/fonts/WitchMire.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
         :root {
-            --card: #fcfcfc;
-            --ring: #644a40;
-            --input: #d8d8d8;
-            --muted: #efefef;
-            --accent: #e8e8e8;
-            --border: #d8d8d8;
+            --card: #FFFDF7;
+            --ring: #B87D0E;
+            --input: #DFC99B;
+            --muted: #F4E9CC;
+            --accent: #EFE0BA;
+            --border: #DFC99B;
             --radius: 0.5rem;
-            --popover: #fcfcfc;
-            --primary: #644a40;
-            --secondary: #ffdfb5;
-            --background: #f9f9f9;
-            --foreground: #202020;
-            --destructive: #e54d2e;
-            --card-foreground: #202020;
-            --muted-foreground: #646464;
-            --accent-foreground: #202020;
-            --primary-foreground: #ffffff;
-            --secondary-foreground: #582d1d;
-            --destructive-foreground: #ffffff;
+            --popover: #FFFDF7;
+            --primary: #650C09;
+            --secondary: #F6E9C8;
+            --background: #FCF8EC;
+            --foreground: #2A120E;
+            --destructive: #A70104;
+            --card-foreground: #2A120E;
+            --muted-foreground: #6B5038;
+            --accent-foreground: #2A120E;
+            --primary-foreground: #FFFDF7;
+            --secondary-foreground: #4D0907;
+            --destructive-foreground: #FFFDF7;
         }
 
         .dark {
@@ -197,6 +234,37 @@
             transition: background-color 0.3s ease, color 0.3s ease;
         }
 
+        @media (pointer: fine) {
+            html:has(body.has-dagger-cursor),
+            body.has-dagger-cursor,
+            body.has-dagger-cursor *,
+            body.has-dagger-cursor *::before,
+            body.has-dagger-cursor *::after {
+                cursor: none !important;
+            }
+        }
+
+        @media (max-width: 639px) {
+            #work article .flex.flex-wrap.gap-4 {
+                display: grid !important;
+                grid-template-columns: auto 1fr;
+                gap: 0.5rem !important;
+                align-items: center;
+                width: 100%;
+            }
+            #work article .btn-animate {
+                padding: 0.5rem 0.7rem !important;
+                font-size: 0.7rem !important;
+                justify-content: center;
+                white-space: nowrap;
+            }
+        }
+        @media (max-width: 767px) {
+            #experience .luxury-border {
+                padding: 1.25rem !important;
+            }
+        }
+
         .hover-lift {
             transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
@@ -205,17 +273,9 @@
             transform: translateY(-6px) scale(1.01);
         }
 
-        /* Custom Cursor Follower */
+        /* Custom Cursor Follower (Hidden when Balanced Dagger Cursor is Active) */
         .cursor-follower {
-            position: fixed;
-            width: 20px;
-            height: 20px;
-            background: var(--primary);
-            opacity: 0.35;
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 9999;
-            transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
+            display: none;
         }
 
         .cursor-follower.active {
@@ -325,10 +385,11 @@
                 top: 0.75rem !important;
                 width: calc(100% - 1.5rem) !important;
                 max-width: none !important;
-                padding: 0.5rem 1rem !important;
+                padding: 0.45rem 0.65rem 0.45rem 1rem !important;
                 justify-content: space-between !important;
+                align-items: center !important;
                 border-radius: 9999px !important;
-                gap: 0.75rem !important;
+                gap: 0.5rem !important;
             }
 
             .cursor-follower,
@@ -393,55 +454,9 @@
             transform: translateX(24px);
         }
 
-        /* 3D Claymorphic Floating Code Card */
+        /* Hero Card Entrance Container (No Floating Animation or Background Plate) */
         .hero-floating-card {
-            background: linear-gradient(145deg, #ffffff 0%, #f7f1eb 55%, #ece0d4 100%);
-            box-shadow:
-                26px 36px 65px rgba(84, 61, 52, 0.16),
-                -12px -12px 35px rgba(255, 255, 255, 0.95),
-                inset 2px 2px 4px rgba(255, 255, 255, 0.9),
-                inset -3px -3px 8px rgba(84, 61, 52, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            transform: perspective(1000px) rotateY(-8deg) rotateX(7deg) rotateZ(1.5deg);
-            transform-style: preserve-3d;
-            animation: heroCardFloat 7s ease-in-out infinite;
-            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
-        }
-
-        .dark .hero-floating-card {
-            background: linear-gradient(145deg, #2b2019 0%, #1f1612 55%, #150f0c 100%);
-            box-shadow:
-                26px 36px 65px rgba(0, 0, 0, 0.65),
-                -8px -8px 25px rgba(255, 255, 255, 0.03),
-                inset 1px 1px 2px rgba(255, 255, 255, 0.12),
-                inset -2px -2px 6px rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(84, 61, 52, 0.35);
-        }
-
-        .hero-floating-card:hover {
-            transform: perspective(1000px) rotateY(0deg) rotateX(0deg) rotateZ(0deg) scale(1.04) !important;
-            box-shadow:
-                30px 42px 75px rgba(84, 61, 52, 0.22),
-                -14px -14px 40px rgba(255, 255, 255, 0.98),
-                inset 2px 2px 4px rgba(255, 255, 255, 0.9);
-        }
-
-        .dark .hero-floating-card:hover {
-            box-shadow:
-                30px 42px 75px rgba(0, 0, 0, 0.75),
-                -8px -8px 25px rgba(255, 255, 255, 0.05);
-        }
-
-        @keyframes heroCardFloat {
-
-            0%,
-            100% {
-                transform: perspective(1000px) rotateY(-8deg) rotateX(7deg) rotateZ(1.5deg) translateY(0px);
-            }
-
-            50% {
-                transform: perspective(1000px) rotateY(-6deg) rotateX(5deg) rotateZ(0.5deg) translateY(-14px);
-            }
+            background: transparent;
         }
 
         /* BB8 Theme Toggle */
@@ -606,6 +621,128 @@
             white-space: normal;
         }
 
+        /* Hero TVA Card 3D Hover Flip (Front: TVA ID Card, Back: TVA Case File) */
+        .hero-card-stack {
+            perspective: 1400px;
+        }
+
+        .hero-card-inner {
+            position: relative;
+            width: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .hero-card-stack:hover .hero-card-inner,
+        .hero-card-stack:focus-within .hero-card-inner {
+            transform: rotateY(-180deg);
+        }
+
+        .hero-card-face {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transform: rotateY(0deg) translateZ(1px);
+        }
+
+        .hero-card-back {
+            position: absolute;
+            inset: 0;
+            transform: rotateY(-180deg) translateZ(1px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-card-inner {
+                transition: none;
+            }
+        }
+
+        /* Iron Man Metallic Condensed Title Style (Red Accent on Light Gold Theme) */
+        .ironman-title-text {
+            font-family: 'Teko', 'MarvelCondensed', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            background: linear-gradient(180deg, #A70104 0%, #650C09 55%, #4D0907 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            -webkit-text-stroke: 0.5px #B87D0E;
+            filter: drop-shadow(0 2px 1px rgba(184, 125, 14, 0.25));
+        }
+
+        .dark .ironman-title-text {
+            background: linear-gradient(180deg, #F7C700 0%, #A70104 55%, #650C09 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            -webkit-text-stroke: 0.6px #F7C700;
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.65));
+        }
+
+        /* Hero 3D Variant Flip Card */
+        .hero-flip-card {
+            perspective: 1400px;
+        }
+
+        .hero-flip-inner {
+            position: relative;
+            width: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .hero-flip-card.is-flipped .hero-flip-inner {
+            transform: rotateY(180deg);
+        }
+
+        .hero-flip-face {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .hero-flip-back {
+            position: absolute;
+            inset: 0;
+            transform: rotateY(180deg);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-flip-inner {
+                transition: none;
+            }
+            .mcu-3d-badge-inner {
+                transition: none !important;
+                transform: none !important;
+            }
+        }
+
+        /* Lightweight GPU-Composited 3D Badges (Zero WebGL Overhead) */
+        .mcu-3d-badge {
+            perspective: 700px;
+            transform-style: preserve-3d;
+        }
+
+        .mcu-3d-badge-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        .mcu-3d-layer-base {
+            transform: translateZ(0px);
+        }
+
+        .mcu-3d-layer-mid {
+            transform: translateZ(8px);
+        }
+
+        .mcu-3d-layer-top {
+            transform: translateZ(16px);
+            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+        }
+
         /* Animated Color-Inverting Buttons */
         .btn-animate {
             position: relative;
@@ -647,21 +784,21 @@
             transform: translateY(0) scale(0.97);
         }
 
-        /* Brown -> White on hover (inverts in dark mode too) */
+        /* Deep Crimson (#650C09) <-> Warm Gold-Ivory (#FFFDF7) on hover */
         .btn-invert-brown {
-            background-color: #48332a;
-            color: #ffffff;
-            border: 1px solid #48332a;
+            background-color: #650C09;
+            color: #FFFDF7;
+            border: 1px solid #B87D0E;
         }
 
         .btn-invert-brown::before {
-            background-color: #ffffff;
+            background-color: #FFFDF7;
         }
 
         .btn-invert-brown:hover,
         .btn-invert-brown:focus-visible {
-            color: #48332a !important;
-            border-color: #48332a !important;
+            color: #650C09 !important;
+            border-color: #650C09 !important;
         }
 
         .dark .btn-invert-brown {
@@ -681,21 +818,21 @@
             box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.45);
         }
 
-        /* White/Light -> Brown on hover (inverts in dark mode too) */
+        /* Light Cream (#FFFDF7) <-> Deep Maroon (#4D0907) with Gold (#F7C700) text on hover */
         .btn-invert-light {
-            background-color: #ffffff;
-            color: #48332a;
-            border: 1px solid rgba(72, 51, 42, 0.28);
+            background-color: #FFFDF7;
+            color: #4D0907;
+            border: 1px solid rgba(184, 125, 14, 0.55);
         }
 
         .btn-invert-light::before {
-            background-color: #48332a;
+            background-color: #4D0907;
         }
 
         .btn-invert-light:hover,
         .btn-invert-light:focus-visible {
-            color: #ffffff !important;
-            border-color: #48332a !important;
+            color: #F7C700 !important;
+            border-color: #B87D0E !important;
         }
 
         .dark .btn-invert-light {
@@ -816,6 +953,62 @@
 </head>
 
 <body class="font-body-md text-on-surface selection:bg-stone-300 dark:selection:bg-stone-700">
+    <!-- SEO-Safe Video Loading Screen (Desktop & Mobile videos; skipped for bots and reduced-motion) -->
+    <div id="mcu-intro-preloader"
+        class="hidden fixed inset-0 z-[100000] bg-black flex items-center justify-center transition-opacity duration-700"
+        aria-hidden="true">
+        <video id="mcu-intro-video"
+            class="w-full h-full object-contain"
+            muted playsinline preload="none" aria-hidden="true"></video>
+        <button id="mcu-intro-skip" type="button"
+            class="fixed bottom-6 right-6 z-10 px-4 py-2 rounded-full bg-black/65 hover:bg-[#A70104] text-white border border-white/25 font-marvel tracking-wider text-xs uppercase backdrop-blur-md transition-colors cursor-pointer">
+            Skip Intro &rarr;
+        </button>
+    </div>
+    <script>
+        (function () {
+            const overlay = document.getElementById('mcu-intro-preloader');
+            const video = document.getElementById('mcu-intro-video');
+            const skipBtn = document.getElementById('mcu-intro-skip');
+            if (!overlay || !video) return;
+
+            const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const isAutomated = navigator.webdriver === true;
+
+            if (reducedMotion || isAutomated) {
+                overlay.remove();
+                return;
+            }
+
+            const isMobile = window.innerWidth < 768 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+            video.src = isMobile ? 'assets/mcu/mobile-intro-loading.mp4' : 'Replace_text_in_video_2bca0948-clipwipe-4K.mp4';
+            video.load();
+
+            let dismissed = false;
+            function dismissIntro() {
+                if (dismissed) return;
+                dismissed = true;
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => {
+                    try { video.pause(); } catch (_) {}
+                    overlay.remove();
+                }, 700);
+            }
+
+            overlay.classList.remove('hidden');
+            video.preload = 'auto';
+            video.addEventListener('ended', dismissIntro, { once: true });
+            video.addEventListener('error', dismissIntro, { once: true });
+            if (skipBtn) skipBtn.addEventListener('click', dismissIntro, { once: true });
+            setTimeout(dismissIntro, 10000);
+
+            const playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(dismissIntro);
+            }
+        })();
+    </script>
+
     <!-- Accessible Skip to Content Link -->
     <a href="#main-content"
         class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[10000] focus:px-6 focus:py-3 focus:bg-primary focus:text-on-primary focus:rounded-full focus:shadow-xl">
@@ -825,7 +1018,7 @@
     <!-- Smart Floating Navigation Bar -->
     <nav id="main-navbar" class="flex items-center justify-between" aria-label="Primary Navigation">
         <a href="#hero"
-            class="text-xs md:text-sm font-bold tracking-tight text-foreground hover:opacity-80 transition-opacity uppercase font-sans whitespace-nowrap">
+            class="text-xs sm:text-sm md:text-base font-bold tracking-[0.08em] md:tracking-[0.14em] text-foreground hover:opacity-80 transition-opacity uppercase font-marvel whitespace-nowrap shrink-0">
             VEDANSH HARISH AIL
         </a>
 
@@ -847,9 +1040,9 @@
                 href="#resume">Resume</a>
         </div>
 
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
             <!-- Theme Toggle Switch -->
-            <label class="theme-switch-pill" aria-label="Toggle theme">
+            <label class="theme-switch-pill shrink-0" aria-label="Toggle theme">
                 <input class="theme-toggle-input" type="checkbox" />
                 <div class="toggle-knob pointer-events-none" aria-hidden="true"></div>
                 <span
@@ -872,7 +1065,7 @@
 
             <!-- Connect CTA Button -->
             <a href="#direct-contact"
-                class="btn-animate btn-invert-brown px-4 py-1.5 rounded-full font-medium text-xs inline-flex items-center gap-1 shadow-sm whitespace-nowrap">
+                class="btn-animate btn-invert-brown px-3.5 sm:px-4 py-1.5 rounded-full font-medium text-xs inline-flex items-center gap-1 shadow-sm whitespace-nowrap shrink-0">
                 <span>Connect</span>
                 <span class="material-symbols-outlined text-xs">chevron_right</span>
             </a>
@@ -883,24 +1076,31 @@
     <main id="main-content" class="w-full overflow-x-hidden">
 
         <!-- 1. Hero Section -->
-        <section class="relative w-full pt-24 pb-8 md:pt-32 md:pb-12 overflow-hidden" id="hero"
+        <section class="relative w-full pt-20 pb-6 md:pt-20 md:pb-10 overflow-hidden" id="hero"
             aria-label="Hero Introduction">
             <!-- Flowing Ambient Wave Ribbon (SVG) & Dot Grid Graphic -->
             <div class="absolute inset-0 pointer-events-none overflow-hidden -z-10" aria-hidden="true">
-                <!-- Soft ambient warm backing filling the entire right upper quadrant -->
+                <!-- Vintage Comic Collage Hero Background -->
+                <img src="assets/mcu/hero-comic-bg.jpg" alt=""
+                    fetchpriority="high" decoding="async"
+                    class="absolute inset-0 w-full h-full object-cover object-center opacity-50 dark:opacity-30 contrast-125 mix-blend-multiply dark:mix-blend-normal select-none pointer-events-none" />
                 <div
-                    class="absolute -top-24 right-0 w-[55vw] min-w-[500px] h-full bg-gradient-to-l from-[#ece0d4]/60 via-[#f4ebd6]/30 to-transparent pointer-events-none -z-20">
+                    class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#FCF8EC]/90 dark:from-transparent dark:via-transparent dark:to-[#10110F]/90 pointer-events-none">
+                </div>
+                <!-- Soft ambient light gold backing filling the entire right upper quadrant -->
+                <div
+                    class="absolute -top-24 right-0 w-[55vw] min-w-[500px] h-full bg-gradient-to-l from-[#F7C700]/20 via-[#B87D0E]/10 to-transparent dark:from-[#ece0d4]/10 dark:via-[#f4ebd6]/5 pointer-events-none -z-20">
                 </div>
 
-                <!-- Organic Curved Ribbon matching attached image -->
-                <svg class="absolute right-0 top-0 w-full md:w-[75vw] lg:w-[65vw] xl:w-[58vw] h-full opacity-85 dark:opacity-25 transition-opacity pointer-events-none"
+                <!-- Organic Curved Ribbon matching Light Gold Palette -->
+                <svg class="absolute right-0 top-0 w-full md:w-[75vw] lg:w-[65vw] xl:w-[58vw] h-full opacity-50 dark:opacity-20 transition-opacity pointer-events-none"
                     viewBox="0 0 1000 850" fill="none" preserveAspectRatio="none">
                     <defs>
                         <linearGradient id="heroRibbonGradient" x1="0%" y1="80%" x2="100%" y2="20%">
-                            <stop offset="0%" stop-color="#fdfbf7" stop-opacity="0" />
-                            <stop offset="25%" stop-color="#f5ece1" stop-opacity="0.5" />
-                            <stop offset="60%" stop-color="#ebdcd0" stop-opacity="0.85" />
-                            <stop offset="100%" stop-color="#e2d2c3" stop-opacity="0.95" />
+                            <stop offset="0%" stop-color="#FCF8EC" stop-opacity="0" />
+                            <stop offset="25%" stop-color="#F6ECCD" stop-opacity="0.55" />
+                            <stop offset="65%" stop-color="#EFE0B6" stop-opacity="0.85" />
+                            <stop offset="100%" stop-color="#E7D19A" stop-opacity="0.95" />
                         </linearGradient>
                         <linearGradient id="heroRibbonGradientDark" x1="0%" y1="80%" x2="100%" y2="20%">
                             <stop offset="0%" stop-color="#140f0c" stop-opacity="0" />
@@ -915,26 +1115,26 @@
                 <!-- Upper Right Subtle Dot Matrix Grid -->
                 <div
                     class="absolute top-24 sm:top-28 right-8 sm:right-12 md:right-16 lg:right-24 grid grid-cols-5 gap-3 opacity-30 dark:opacity-20 pointer-events-none">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#826a5d]"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#826a5d]"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#826a5d]"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#826a5d]"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#826a5d]"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#826a5d]"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#826a5d]"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#826a5d]"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#826a5d]"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#826a5d]"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#826a5d]"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#826a5d]"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#826a5d]"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#826a5d]"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#826a5d]"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#826a5d]"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#826a5d]"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#826a5d]"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#826a5d]"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#826a5d]"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#B87D0E] dark:bg-[#826a5d]"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#B87D0E] dark:bg-[#826a5d]"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#B87D0E] dark:bg-[#826a5d]"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#B87D0E] dark:bg-[#826a5d]"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#B87D0E] dark:bg-[#826a5d]"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#B87D0E] dark:bg-[#826a5d]"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#B87D0E] dark:bg-[#826a5d]"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#B87D0E] dark:bg-[#826a5d]"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#B87D0E] dark:bg-[#826a5d]"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#B87D0E] dark:bg-[#826a5d]"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#B87D0E] dark:bg-[#826a5d]"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#B87D0E] dark:bg-[#826a5d]"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#B87D0E] dark:bg-[#826a5d]"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#B87D0E] dark:bg-[#826a5d]"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#B87D0E] dark:bg-[#826a5d]"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#B87D0E] dark:bg-[#826a5d]"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#B87D0E] dark:bg-[#826a5d]"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#B87D0E] dark:bg-[#826a5d]"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#B87D0E] dark:bg-[#826a5d]"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#B87D0E] dark:bg-[#826a5d]"></span>
                 </div>
             </div>
 
@@ -946,41 +1146,41 @@
                     <div class="lg:col-span-7 xl:col-span-8 flex flex-col items-start text-left">
                         <!-- Full Professional Name -->
                         <h1
-                            class="hero-title font-playfair text-5xl sm:text-6xl md:text-7xl lg:text-[5.75rem] tracking-tight leading-[1.05] text-[#241a15] dark:text-[#f8f5f0] font-normal mb-3">
+                            class="hero-title font-strange text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] tracking-tight leading-[1.06] text-[#231907] dark:text-[#f8f5f0] font-normal mb-2 sm:mb-3">
                             Vedansh Harish Ail
                         </h1>
 
                         <!-- Professional Headline -->
                         <p
-                            class="hero-description font-playfair italic font-normal text-xl sm:text-2xl md:text-[1.75rem] lg:text-[1.95rem] text-[#6b5245] dark:text-[#d6c1b3] tracking-wide mb-6">
+                            class="hero-description font-playfair italic font-normal text-base sm:text-2xl md:text-[1.75rem] lg:text-[1.95rem] text-[#650C09] dark:text-[#d6c1b3] tracking-wide mb-4 sm:mb-6">
                             Software Engineer | Full Stack Development | Quality Engineering
                         </p>
 
                         <!-- Primary Action Buttons -->
-                        <div class="flex flex-wrap gap-3.5 hero-buttons items-center mb-5">
+                        <div class="flex flex-wrap gap-2 sm:gap-3.5 hero-buttons items-center mb-4 sm:mb-5">
                             <a href="#work"
-                                class="btn-animate btn-invert-brown px-6 py-3 rounded-full font-medium text-sm lg:text-base inline-flex items-center gap-2 shadow-md">
+                                class="btn-animate btn-invert-brown px-4 py-2 sm:px-6 sm:py-3 rounded-full font-medium text-xs sm:text-sm lg:text-base inline-flex items-center gap-1.5 sm:gap-2 shadow-md">
                                 <span>View Projects</span>
-                                <span class="material-symbols-outlined text-sm lg:text-base">arrow_downward</span>
+                                <span class="material-symbols-outlined text-xs sm:text-sm lg:text-base">arrow_downward</span>
                             </a>
                             <a href="assets/Vedansh_Harish_Ail_FullStack_Resume.pdf"
                                 download="Vedansh_Harish_Ail_FullStack_Resume.pdf"
-                                class="btn-animate btn-invert-light px-6 py-3 rounded-full font-medium text-sm lg:text-base inline-flex items-center gap-2 shadow-sm">
+                                class="btn-animate btn-invert-light px-4 py-2 sm:px-6 sm:py-3 rounded-full font-medium text-xs sm:text-sm lg:text-base inline-flex items-center gap-1.5 sm:gap-2 shadow-sm">
                                 <span>Download Resume</span>
-                                <span class="material-symbols-outlined text-sm lg:text-base">download</span>
+                                <span class="material-symbols-outlined text-xs sm:text-sm lg:text-base">download</span>
                             </a>
                             <a href="#direct-contact"
-                                class="btn-animate btn-invert-light px-6 py-3 rounded-full font-medium text-sm lg:text-base inline-flex items-center gap-2 shadow-sm">
+                                class="btn-animate btn-invert-light px-4 py-2 sm:px-6 sm:py-3 rounded-full font-medium text-xs sm:text-sm lg:text-base inline-flex items-center gap-1.5 sm:gap-2 shadow-sm">
                                 <span>Contact Me</span>
-                                <span class="material-symbols-outlined text-sm lg:text-base">mail</span>
+                                <span class="material-symbols-outlined text-xs sm:text-sm lg:text-base">mail</span>
                             </a>
                         </div>
 
-                        <!-- Integrated Freelance Brand Callout (vha.lokh-inspired) -->
+                        <!-- Integrated Freelance Brand Callout (vha.lokh — Harmonized Warm Crimson & Gold Palette) -->
                         <div
-                            class="relative w-full max-w-2xl p-4 rounded-2xl bg-gradient-to-br from-[#f8fafc] via-white to-[#eef2ff]/90 dark:from-[#0b1120] dark:via-[#0f172a] dark:to-[#1e1b4b]/70 border border-indigo-200/80 dark:border-indigo-500/35 shadow-md shadow-indigo-950/[0.04] dark:shadow-black/30 mb-5 overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <!-- Subtle ambient indigo glow -->
-                            <div class="absolute -right-10 -top-10 w-36 h-36 bg-indigo-500/10 dark:bg-indigo-400/15 rounded-full blur-2xl pointer-events-none"
+                            class="relative w-full max-w-2xl p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-[#FFFDF7]/95 via-[#FCF8EC]/95 to-[#F7EBCB]/90 dark:from-[#1B110F]/95 dark:via-[#160E0C]/95 dark:to-[#291713]/90 border border-[#B87D0E]/40 dark:border-[#F7C700]/30 shadow-md shadow-[#650C09]/10 dark:shadow-black/40 mb-4 sm:mb-5 overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+                            <!-- Subtle ambient gold glow -->
+                            <div class="absolute -right-10 -top-10 w-36 h-36 bg-[#F7C700]/15 dark:bg-[#F7C700]/10 rounded-full blur-2xl pointer-events-none"
                                 aria-hidden="true"></div>
                             <div class="space-y-1.5 relative z-10">
                                 <div class="flex items-center gap-2">
@@ -989,45 +1189,45 @@
                                         <defs>
                                             <linearGradient id="vhaHeroGrad" x1="0" y1="0" x2="64" y2="36"
                                                 gradientUnits="userSpaceOnUse">
-                                                <stop offset="0%" stop-color="#6366f1" />
-                                                <stop offset="55%" stop-color="#3b82f6" />
-                                                <stop offset="100%" stop-color="#06b6d4" />
+                                                <stop offset="0%" stop-color="#A70104" />
+                                                <stop offset="55%" stop-color="#B87D0E" />
+                                                <stop offset="100%" stop-color="#F7C700" />
                                             </linearGradient>
                                         </defs>
                                         <path d="M6 6L20 30L34 6L48 30L58 14" stroke="url(#vhaHeroGrad)"
                                             stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
                                     </svg>
                                     <span
-                                        class="text-xs lg:text-sm font-bold tracking-tight text-slate-900 dark:text-white">vha.lokh</span>
+                                        class="text-xs lg:text-sm font-bold tracking-tight text-[#231907] dark:text-[#F8F5F0]">vha.lokh</span>
                                     <span
-                                        class="text-[10px] lg:text-[11px] uppercase tracking-widest text-slate-400 dark:text-slate-400 font-medium hidden sm:inline">Ideas
+                                        class="text-[10px] lg:text-[11px] uppercase tracking-widest text-[#8A6D46] dark:text-[#C4AEA2] font-medium hidden sm:inline">Ideas
                                         &bull; Websites &bull; Solutions</span>
                                 </div>
-                                <p class="text-xs sm:text-sm lg:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                                    <strong class="text-slate-900 dark:text-white">Web Solutions That <span
-                                            class="bg-gradient-to-r from-[#4f46e5] to-[#06b6d4] bg-clip-text text-transparent">Work
+                                <p class="text-xs sm:text-sm lg:text-[15px] text-[#4D3828] dark:text-[#D6C1B3] leading-relaxed">
+                                    <strong class="text-[#231907] dark:text-[#F8F5F0]">Web Solutions That <span
+                                            class="bg-gradient-to-r from-[#A70104] via-[#650C09] to-[#B87D0E] dark:from-[#F7C700] dark:to-[#E2A832] bg-clip-text text-transparent">Work
                                             for You.</span></strong>
                                     Need a website or digital solution for your business? I build modern, responsive web
                                     experiences tailored to your needs.
                                 </p>
                             </div>
                             <a href="https://vhalokh.vercel.app/" target="_blank" rel="noopener noreferrer"
-                                class="relative z-10 px-5 py-2.5 rounded-xl font-medium text-xs sm:text-sm lg:text-[15px] bg-[#0f172a] text-white hover:bg-[#4f46e5] dark:bg-[#4f46e5] dark:hover:bg-[#6366f1] hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center justify-center gap-1.5 shadow-sm whitespace-nowrap flex-shrink-0">
+                                class="relative z-10 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full font-medium text-xs sm:text-sm lg:text-[15px] bg-[#650C09] text-[#FFFDF7] hover:bg-[#A70104] dark:bg-[#F7C700] dark:text-[#231907] dark:hover:bg-[#FFFDF7] hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center justify-center gap-1.5 shadow-sm whitespace-nowrap flex-shrink-0">
                                 <span>Explore My Freelance Services</span>
                                 <span class="material-symbols-outlined text-xs lg:text-sm">north_east</span>
                             </a>
                         </div>
 
-                        <!-- Quick Professional Links Row -->
+                        <!-- Quick Professional Links Row (2x2 Grid on Mobile, Inline Row on Desktop) -->
                         <div
-                            class="flex flex-wrap items-center gap-3.5 sm:gap-4 text-xs sm:text-sm lg:text-[15px] text-text-muted mb-6">
+                            class="w-full sm:w-auto grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-x-4 gap-y-2.5 sm:gap-4 text-xs sm:text-sm lg:text-[15px] text-text-muted mb-5 sm:mb-6">
                             <a href="https://github.com/Vedansh-Harish-Ail" target="_blank" rel="noopener noreferrer"
                                 class="hover:text-foreground transition-colors inline-flex items-center gap-1.5"
                                 aria-label="Vedansh Harish Ail GitHub Profile">
                                 <span class="material-symbols-outlined text-base">code</span>
                                 <span>GitHub</span>
                             </a>
-                            <span>•</span>
+                            <span class="hidden sm:inline">•</span>
                             <a href="https://linkedin.com/in/vedansh-harish-ail" target="_blank"
                                 rel="noopener noreferrer"
                                 class="hover:text-foreground transition-colors inline-flex items-center gap-1.5"
@@ -1035,7 +1235,7 @@
                                 <span class="material-symbols-outlined text-base">work</span>
                                 <span>LinkedIn</span>
                             </a>
-                            <span>•</span>
+                            <span class="hidden sm:inline">•</span>
                             <a href="https://vhalokh.vercel.app" target="_blank" rel="noopener noreferrer"
                                 class="hover:text-foreground text-primary font-semibold transition-colors inline-flex items-center gap-1.5"
                                 aria-label="vha.lokh Freelance Portfolio">
@@ -1043,18 +1243,18 @@
                                 <span>vha.lokh Portfolio</span>
                                 <span class="material-symbols-outlined text-xs">north_east</span>
                             </a>
-                            <span>•</span>
+                            <span class="hidden sm:inline">•</span>
                             <a href="mailto:ailvedansh@gmail.com"
-                                class="hover:text-foreground transition-colors inline-flex items-center gap-1.5"
+                                class="hover:text-foreground transition-colors inline-flex items-center gap-1.5 truncate"
                                 aria-label="Send email to Vedansh Harish Ail">
-                                <span class="material-symbols-outlined text-base">send</span>
-                                <span>ailvedansh@gmail.com</span>
+                                <span class="material-symbols-outlined text-base shrink-0">send</span>
+                                <span class="truncate">ailvedansh@gmail.com</span>
                             </a>
                         </div>
 
-                        <!-- Tech Stack & Highlights Row -->
-                        <div class="flex flex-wrap items-center gap-4 text-stone-500 dark:text-stone-400">
-                            <div class="flex items-center gap-3">
+                        <!-- Tech Stack & Highlights Row (Centered on Mobile, Left-Aligned on Desktop) -->
+                        <div class="w-full sm:w-auto flex flex-col items-center text-center gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:text-left sm:gap-4 text-stone-500 dark:text-stone-400">
+                            <div class="flex items-center justify-center gap-3">
                                 <!-- React -->
                                 <span
                                     class="text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 transition-colors"
@@ -1105,116 +1305,78 @@
                                     </svg>
                                 </a>
                             </div>
-                            <span class="h-4 w-px bg-stone-300 dark:bg-stone-700"></span>
+                            <span class="hidden sm:inline-block h-4 w-px bg-stone-300 dark:bg-stone-700"></span>
                             <div
-                                class="flex items-center gap-1.5 text-xs sm:text-sm lg:text-[15px] font-medium text-[#735e53] dark:text-[#c4aea2]">
-                                <span class="text-amber-700 dark:text-amber-400">✦</span>
-                                <span>Building Scalable Solutions</span>
+                                class="flex items-center gap-1.5 text-xs sm:text-sm lg:text-[15px] font-medium text-[#650C09] dark:text-[#c4aea2]">
+                                <span class="text-[#B87D0E] dark:text-[#F7C700]">✦</span>
+                                <span>&ldquo;Built in a cave. Refined in production.&rdquo;</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Right Column: Interactive Developer JSON Card -->
-                    <div class="lg:col-span-5 xl:col-span-4 hidden lg:flex items-center justify-center relative py-4">
-                        <!-- Ambient Glass Outer Contour Ring -->
-                        <div
-                            class="absolute -inset-3 rounded-[2.25rem] border border-stone-300/60 dark:border-stone-700/50 pointer-events-none -z-10">
-                        </div>
-
-                        <!-- Interactive vedansh.config.json Card -->
-                        <div
-                            class="hero-floating-card w-full max-w-[390px] rounded-3xl overflow-hidden border border-[#d6c6b8]/85 dark:border-[#3d322b] bg-[#fdfbf7] dark:bg-[#191512] shadow-2xl shadow-[#48332a]/10 dark:shadow-black/50 text-left">
-                            <!-- Window Header -->
-                            <div
-                                class="px-4 py-3 border-b border-[#e6ded1] dark:border-[#2e2620] bg-[#f5efe6]/85 dark:bg-[#221c18]/90 flex items-center justify-between gap-2">
-                                <div class="flex items-center gap-2">
-                                    <div class="flex items-center gap-1.5" aria-hidden="true">
-                                        <span class="w-2.5 h-2.5 rounded-full bg-[#d97757]/85"></span>
-                                        <span class="w-2.5 h-2.5 rounded-full bg-[#e0b25b]/85"></span>
-                                        <span class="w-2.5 h-2.5 rounded-full bg-[#6ba37a]/85"></span>
-                                    </div>
-                                    <span
-                                        class="ml-1.5 font-mono text-[11px] font-medium text-[#6b5245] dark:text-[#c4aea2]">vedansh.config.json</span>
+                    <!-- Right Column: Interactive Loki/TVA Variant Flip Card -->
+                    <div class="lg:col-span-5 xl:col-span-4 flex items-center justify-center relative py-2 sm:py-4 mt-2 lg:mt-0">
+                        <!-- Single 3D Hero Card (Front: TVA ID Card, Backside on Hover: TVA Case File, 735x1165) -->
+                        <div id="hero-variant-card" tabindex="0" aria-label="Vedansh Harish Ail TVA Variant Card — hover to view backside Case File"
+                            class="hero-floating-card hero-card-stack relative w-full max-w-[220px] sm:max-w-[280px] lg:max-w-[360px] select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-2xl">
+                            <div class="hero-card-inner">
+                                <div class="hero-card-face rounded-2xl overflow-hidden shadow-2xl shadow-[#123C2D]/25 dark:shadow-black/60">
+                                    <img src="assets/tva_hero_card.png"
+                                        alt="Vedansh Harish Ail — Time Variance Authority Variant Card"
+                                        class="w-full h-auto block" width="735" height="1165" fetchpriority="high" decoding="async" />
                                 </div>
-                                <button id="copy-json-btn" type="button" aria-label="Copy developer JSON"
-                                    class="px-2.5 py-1 rounded-full text-[11px] font-mono font-medium text-[#5c463b] dark:text-[#d6c1b3] bg-white/80 dark:bg-[#2b231e] border border-[#e0d4c6] dark:border-[#3d322b] hover:bg-[#48332a] hover:text-white dark:hover:bg-[#e4d5c7] dark:hover:text-[#2d1d16] transition-colors inline-flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-[13px]"
-                                        id="copy-json-icon">content_copy</span>
-                                    <span id="copy-json-label">Copy</span>
-                                </button>
-                            </div>
-
-                            <!-- JSON Body -->
-                            <div class="px-5 py-4 font-mono text-[12px] leading-6 overflow-x-auto select-text">
-                                <div class="flex gap-3">
-                                    <span class="text-stone-400 dark:text-stone-600 select-none w-3 text-right">1</span>
-                                    <span class="text-[#7c6659] dark:text-[#a89588]">{</span>
+                                <div class="hero-card-face hero-card-back rounded-2xl overflow-hidden shadow-2xl shadow-[#123C2D]/25 dark:shadow-black/60">
+                                    <img src="assets/tva_case_file.png"
+                                        alt="Vedansh Harish Ail — TVA Variant Case File"
+                                        class="w-full h-full object-cover block" width="735" height="1165" loading="lazy" decoding="async" />
                                 </div>
-                                <div class="flex gap-3">
-                                    <span class="text-stone-400 dark:text-stone-600 select-none w-3 text-right">2</span>
-                                    <span class="pl-3"><span
-                                            class="text-[#8a4b2a] dark:text-[#e6a67c]">"name"</span><span
-                                            class="text-stone-500">:</span> <span
-                                            class="text-[#2f6f4e] dark:text-[#8fd1a6]">"Vedansh Harish Ail"</span><span
-                                            class="text-stone-500">,</span></span>
-                                </div>
-                                <div class="flex gap-3">
-                                    <span class="text-stone-400 dark:text-stone-600 select-none w-3 text-right">3</span>
-                                    <span class="pl-3"><span
-                                            class="text-[#8a4b2a] dark:text-[#e6a67c]">"focus"</span><span
-                                            class="text-stone-500">: [</span></span>
-                                </div>
-                                <div class="flex gap-3">
-                                    <span class="text-stone-400 dark:text-stone-600 select-none w-3 text-right">4</span>
-                                    <span class="pl-6"><span
-                                            class="text-[#2f6f4e] dark:text-[#8fd1a6]">"Full-Stack"</span><span
-                                            class="text-stone-500">,</span></span>
-                                </div>
-                                <div class="flex gap-3">
-                                    <span class="text-stone-400 dark:text-stone-600 select-none w-3 text-right">5</span>
-                                    <span class="pl-6"><span class="text-[#2f6f4e] dark:text-[#8fd1a6]">"Quality
-                                            Engineering"</span></span>
-                                </div>
-                                <div class="flex gap-3">
-                                    <span class="text-stone-400 dark:text-stone-600 select-none w-3 text-right">6</span>
-                                    <span class="pl-3 text-stone-500">],</span>
-                                </div>
-                                <div class="flex gap-3">
-                                    <span class="text-stone-400 dark:text-stone-600 select-none w-3 text-right">7</span>
-                                    <span class="pl-3"><span
-                                            class="text-[#8a4b2a] dark:text-[#e6a67c]">"freelance"</span><span
-                                            class="text-stone-500">:</span> <a href="https://vhalokh.vercel.app/"
-                                            target="_blank" rel="noopener noreferrer"
-                                            class="text-[#4f46e5] dark:text-[#818cf8] hover:underline font-medium">"vha.lokh
-                                            (Web Solutions)"</a><span class="text-stone-500">,</span></span>
-                                </div>
-                                <div class="flex gap-3">
-                                    <span class="text-stone-400 dark:text-stone-600 select-none w-3 text-right">8</span>
-                                    <span class="pl-3 inline-flex items-center gap-1.5"><span
-                                            class="text-[#8a4b2a] dark:text-[#e6a67c]">"status"</span><span
-                                            class="text-stone-500">:</span> <span
-                                            class="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-semibold"><span
-                                                class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>"Available"</span></span>
-                                </div>
-                                <div class="flex gap-3">
-                                    <span class="text-stone-400 dark:text-stone-600 select-none w-3 text-right">9</span>
-                                    <span class="text-[#7c6659] dark:text-[#a89588]">}</span>
-                                </div>
-                            </div>
-
-                            <!-- Card Footer Status Bar -->
-                            <div
-                                class="px-4 py-2.5 border-t border-[#e6ded1] dark:border-[#2e2620] bg-[#f5efe6]/70 dark:bg-[#221c18]/80 flex items-center justify-between text-[11px] font-mono text-[#7c6659] dark:text-[#a89588]">
-                                <span>JSON &bull; UTF-8</span>
-                                <a href="https://vhalokh.vercel.app/" target="_blank" rel="noopener noreferrer"
-                                    class="text-[#4f46e5] dark:text-[#818cf8] hover:underline font-semibold inline-flex items-center gap-0.5">
-                                    <span>vha.lokh</span>
-                                    <span class="material-symbols-outlined text-[12px]">north_east</span>
-                                </a>
                             </div>
                         </div>
                     </div>
 
+                </div>
+
+                <!-- Weapon Cursor Selector (Desktop Only — Hidden on Mobile/Tablet) -->
+                <div class="mt-6 hidden lg:flex justify-center">
+                    <div id="cursor-selector"
+                        class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full bg-[#FFFDF7]/95 dark:bg-[#1C1210]/95 backdrop-blur-md border-2 border-[#A70104]/70 dark:border-[#F7C700]/65 shadow-lg shadow-[#650C09]/15"
+                        role="group" aria-label="Select weapon cursor and size">
+                        <span class="inline-flex items-center gap-1.5 font-marvel text-[11px] font-bold uppercase tracking-[0.14em] text-[#A70104] dark:text-[#F7C700] px-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#A70104] dark:bg-[#F7C700] animate-pulse shrink-0" aria-hidden="true"></span>
+                            <span>Cursor:</span>
+                        </span>
+                        <button type="button" data-cursor-src="assets/mcu/thanos_sword_cursor.png" data-cursor-label="Thanos Blade"
+                            class="cursor-choice inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border border-[#A70104] bg-[#A70104] text-white dark:border-[#F7C700] dark:bg-[#F7C700] dark:text-[#231907] shadow-sm transition-all cursor-pointer">
+                            <img src="assets/mcu/thanos_sword_cursor.png" alt="" class="w-5 h-5 object-contain" loading="lazy" decoding="async" />
+                            <span>Thanos Blade</span>
+                        </button>
+                        <button type="button" data-cursor-src="assets/mcu/balanced_dagger.png" data-cursor-label="Balanced Dagger"
+                            class="cursor-choice inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border border-transparent hover:border-[#A70104]/40 text-foreground/80 hover:text-foreground transition-all cursor-pointer">
+                            <img src="assets/mcu/balanced_dagger.png" alt="" class="w-5 h-5 object-contain" loading="lazy" decoding="async" />
+                            <span>Dagger</span>
+                        </button>
+                        <button type="button" data-cursor-src="assets/mcu/loki_dagger_cursor.png" data-cursor-label="Loki Dagger"
+                            class="cursor-choice inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border border-transparent hover:border-[#A70104]/40 text-foreground/80 hover:text-foreground transition-all cursor-pointer">
+                            <img src="assets/mcu/loki_dagger_cursor.png" alt="" class="w-5 h-5 object-contain" loading="lazy" decoding="async" />
+                            <span>Loki Dagger</span>
+                        </button>
+                        <button type="button" data-cursor-src="assets/mcu/loki_scepter_cursor.png" data-cursor-label="Mind Scepter"
+                            class="cursor-choice inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border border-transparent hover:border-[#A70104]/40 text-foreground/80 hover:text-foreground transition-all cursor-pointer">
+                            <img src="assets/mcu/loki_scepter_cursor.png" alt="" class="w-5 h-5 object-contain" loading="lazy" decoding="async" />
+                            <span>Scepter</span>
+                        </button>
+                        <span class="hidden sm:inline-block h-4 w-px bg-[#A70104]/25 dark:bg-[#F7C700]/25 mx-0.5" aria-hidden="true"></span>
+                        <label for="cursor-size-select" class="sr-only">Cursor Size</label>
+                        <select id="cursor-size-select" aria-label="Select cursor size"
+                            class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FCF8EC] dark:bg-[#2A1815] text-[#650C09] dark:text-[#F7C700] border border-[#A70104]/45 dark:border-[#F7C700]/45 focus:outline-none focus:ring-2 focus:ring-[#A70104] cursor-pointer">
+                            <option value="140px" selected>Size: 20%</option>
+                            <option value="147px">Size: 30%</option>
+                            <option value="161px">Size: 50%</option>
+                            <option value="175px">Size: 70%</option>
+                            <option value="182px">Size: 80%</option>
+                            <option value="196px">Size: 100%</option>
+                        </select>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1223,19 +1385,48 @@
         <div class="max-w-screen-2xl mx-auto px-6 md:px-12">
 
             <!-- 2. Technical Skills Section -->
-            <section class="pt-10 pb-16 border-t border-border-subtle" id="skills"
+            <section class="relative pt-10 pb-16 border-t border-border-subtle" id="skills"
                 aria-label="Technical Skills &amp; Competencies">
+                <!-- Full-Bleed Vintage Yellow-Tinted Spider-Man Comic Background -->
+                <div class="pointer-events-none absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-screen -z-10 overflow-hidden" aria-hidden="true">
+                    <img src="assets/mcu/skills-comic-bg.jpg" alt=""
+                        class="w-full h-full object-cover object-center opacity-45 dark:opacity-25 contrast-125 mix-blend-multiply dark:mix-blend-normal select-none" loading="lazy" />
+                    <div class="absolute inset-0 bg-gradient-to-b from-[#FCF8EC]/80 via-transparent to-[#FCF8EC]/85 dark:from-[#10110F]/80 dark:via-transparent dark:to-[#10110F]/85"></div>
+                </div>
+                <!-- Corner Spider-Web (Top Left, Mirrored) -->
+                <div class="pointer-events-none absolute top-0 left-0 w-44 h-52 sm:w-56 sm:h-64 opacity-25 dark:opacity-35 select-none" aria-hidden="true">
+                    <img src="assets/mcu/spider_web.png" alt="" class="w-full h-full object-contain object-left-top -scale-x-100 dark:invert" loading="lazy" />
+                </div>
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 md:mb-16">
-                    <div>
-                        <span class="font-label-sm uppercase tracking-widest text-text-muted mb-3 block">—
-                            CAPABILITIES</span>
-                        <h2 class="font-headline-xl text-4xl md:text-5xl font-bold">Technical <span
-                                class="font-playfair italic">Skills.</span></h2>
+                    <div class="flex items-center gap-4">
+                        <!-- 3D Loki Horned Crown (Exact PNG -> 3JS 3D Model, Useful: Highlights Full-Stack Skills) -->
+                        <button id="loki-crown-3d" type="button" aria-label="Loki Crown — Highlight Core Engineering Skills"
+                            title="Glorious purpose. (Click to highlight core stack)"
+                            data-mcu-3d-png="assets/mcu/loki_crown.png"
+                            class="relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
+                            data-mcu-quote="Glorious purpose. — Full-Stack Architecture">
+                            <img src="assets/mcu/loki_crown.png" alt="Loki Horned Crown"
+                                class="w-full h-full object-contain transition-opacity duration-300" width="212" height="295" loading="lazy" decoding="async" />
+                        </button>
+                        <!-- 3D Mjolnir (Exact PNG -> 3JS 3D Model, Useful: Highlights Quality Engineering) -->
+                        <button id="mjolnir-3d" type="button" aria-label="Mjolnir — Highlight Quality Engineering"
+                            title="Whosoever holds this hammer... (Click to highlight QA &amp; Testing)"
+                            data-mcu-3d-png="assets/mcu/mjolnir.png"
+                            class="relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
+                            data-mcu-quote="Behold, the production build! — Quality &amp; Automation">
+                            <img src="assets/mcu/mjolnir.png" alt="Thor's Mjolnir"
+                                class="w-full h-full object-contain transition-opacity duration-300" width="500" height="500" loading="lazy" decoding="async" />
+                        </button>
+                        <div>
+                            <span class="font-label-sm uppercase tracking-widest text-text-muted mb-3 block">—
+                                CAPABILITIES</span>
+                            <h2 class="font-headline-xl text-4xl md:text-5xl font-bold">Technical <span
+                                    class="font-witch font-normal tracking-wide">Skills.</span></h2>
+                        </div>
                     </div>
                     <p class="text-text-muted max-w-md text-sm mt-4 md:mt-0">
                         Carefully organized competencies that I can genuinely explain, demonstrate, and apply in
-                        enterprise
-                        software environments.
+                        enterprise software environments. <span class="italic text-primary dark:text-primary">&ldquo;I can do this all day &mdash; especially code reviews.&rdquo;</span>
                     </p>
                 </div>
 
@@ -1413,27 +1604,51 @@
             </section>
 
             <!-- 3. Featured Projects Showcase -->
-            <section class="py-16 border-t border-border-subtle" id="work" aria-label="Featured Projects Portfolio">
+            <section class="relative pt-14 pb-10 border-t border-border-subtle overflow-hidden" id="work" aria-label="Featured Projects Portfolio">
+                <!-- Dynamic Node-to-Node Spider Web Network (Connects Top-Right Corner -> Project Nodes 1..5) -->
+                <svg id="projects-spider-web-svg"
+                    class="pointer-events-none absolute inset-0 w-full h-full z-0 text-[#2A120E] dark:text-[#FFF9EB] opacity-35 dark:opacity-40"
+                    style="contain: layout style paint;"
+                    aria-hidden="true"></svg>
+                <!-- Exact Uploaded Corner Spider-Web PNG (Sensible Large Corner Size) -->
+                <div class="pointer-events-none absolute top-0 right-0 w-56 h-64 sm:w-72 sm:h-80 md:w-80 md:h-96 opacity-45 dark:opacity-50 select-none" aria-hidden="true">
+                    <img src="assets/mcu/spider_web.png" alt="" class="w-full h-full object-contain object-right-top dark:invert" loading="lazy" />
+                </div>
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 md:mb-16">
-                    <div>
-                        <span class="font-label-sm uppercase tracking-widest text-text-muted mb-3 block">—
-                            PORTFOLIO</span>
-                        <h2 class="font-headline-xl text-4xl md:text-5xl font-bold">Featured <span
-                                class="font-playfair italic">Projects.</span></h2>
+                    <div class="flex items-center gap-4">
+                        <!-- 3D Spider-Vinyl (Exact PNG -> 3JS 3D Model, Useful: Jump to Freelance Solutions) -->
+                        <button id="spider-vinyl-3d" type="button" aria-label="Spider-Verse 3D Vinyl — Jump to Freelance Solutions"
+                            title="Friendly neighbourhood full-stack developer. (Click for Freelance)"
+                            data-mcu-3d-png="assets/mcu/spider_vinyl.png"
+                            class="relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
+                            data-mcu-quote="Friendly neighbourhood full-stack developer.">
+                            <img src="assets/mcu/spider_vinyl.png" alt="Spider-Verse Vinyl"
+                                class="w-full h-full object-contain transition-opacity duration-300" loading="lazy" />
+                        </button>
+                        <div>
+                            <span class="font-label-sm uppercase tracking-widest text-text-muted mb-3 block">—
+                                PORTFOLIO</span>
+                            <h2 class="font-headline-xl text-4xl md:text-5xl font-bold">Featured <span
+                                    class="font-witch font-normal tracking-wide">Projects.</span></h2>
+                            <p class="mt-3 text-xl sm:text-2xl md:text-[1.75rem] leading-tight">
+                                <span class="ironman-title-text font-bold">&ldquo;Sometimes you gotta run before you can walk.&rdquo;</span>
+                                <span class="font-marvel text-xs sm:text-sm text-[#8F7332] dark:text-[#D4A64B] tracking-widest uppercase ml-2">&mdash; Tony Stark</span>
+                            </p>
+                        </div>
                     </div>
-                    <p class="text-text-muted max-w-md text-sm mt-4 md:mt-0">
-                        Substantial applications and systems showcasing full-stack architecture, quality validation, and
-                        real-world problem-solving.
+                    <p class="text-text-muted max-w-md text-sm md:text-base mt-4 md:mt-0 italic text-primary dark:text-primary">
+                        &ldquo;I&rsquo;ve seen 14 million ways to debug this &mdash; here are the ones that shipped.&rdquo;
+                        <span class="not-italic text-xs text-text-muted uppercase tracking-widest ml-1">&mdash; Doctor Strange</span>
                     </p>
                 </div>
 
-                <div class="space-y-24">
+                <div class="relative z-10 space-y-12 md:space-y-24">
 
                     <!-- Project 1: AgroChain -->
                     <article class="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center reveal reveal-fade-up">
                         <div class="lg:w-1/2 order-2 lg:order-1">
                             <div class="flex items-center gap-4 mb-4">
-                                <span class="font-label-sm text-text-muted tracking-widest font-semibold">01</span>
+                                <span class="font-stark text-xs text-text-muted tracking-widest font-semibold">01</span>
                                 <div class="h-[1px] w-8 bg-border-subtle"></div>
                                 <span class="font-label-sm text-text-muted uppercase tracking-wider font-semibold">Web3
                                     &amp; Supply Chain</span>
@@ -1494,7 +1709,7 @@
                         class="flex flex-col lg:flex-row-reverse gap-12 lg:gap-16 items-center reveal reveal-fade-up">
                         <div class="lg:w-1/2 order-2 lg:order-1">
                             <div class="flex items-center gap-4 mb-4">
-                                <span class="font-label-sm text-text-muted tracking-widest font-semibold">02</span>
+                                <span class="font-stark text-xs text-text-muted tracking-widest font-semibold">02</span>
                                 <div class="h-[1px] w-8 bg-border-subtle"></div>
                                 <span
                                     class="font-label-sm text-text-muted uppercase tracking-wider font-semibold">E-Governance
@@ -1558,13 +1773,13 @@
                             <span class="material-symbols-outlined text-sm">expand_more</span>
                         </button>
                     </div>
-                    <div id="more-projects" class="hidden lg:block space-y-24">
+                    <div id="more-projects" class="hidden lg:block space-y-12 md:space-y-24">
 
                         <!-- Project 3: Smart Recipe Generator -->
                         <article class="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center reveal reveal-fade-up">
                             <div class="lg:w-1/2 order-2 lg:order-1">
                                 <div class="flex items-center gap-4 mb-4">
-                                    <span class="font-label-sm text-text-muted tracking-widest font-semibold">03</span>
+                                    <span class="font-stark text-xs text-text-muted tracking-widest font-semibold">03</span>
                                     <div class="h-[1px] w-8 bg-border-subtle"></div>
                                     <span
                                         class="font-label-sm text-text-muted uppercase tracking-wider font-semibold">Web
@@ -1637,7 +1852,7 @@
                             class="flex flex-col lg:flex-row-reverse gap-12 lg:gap-16 items-center reveal reveal-fade-up">
                             <div class="lg:w-1/2 order-2 lg:order-1">
                                 <div class="flex items-center gap-4 mb-4">
-                                    <span class="font-label-sm text-text-muted tracking-widest font-semibold">04</span>
+                                    <span class="font-stark text-xs text-text-muted tracking-widest font-semibold">04</span>
                                     <div class="h-[1px] w-8 bg-border-subtle"></div>
                                     <span
                                         class="font-label-sm text-text-muted uppercase tracking-wider font-semibold">Productivity
@@ -1707,7 +1922,7 @@
                         <article class="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center reveal reveal-fade-up">
                             <div class="lg:w-1/2 order-2 lg:order-1">
                                 <div class="flex items-center gap-4 mb-4">
-                                    <span class="font-label-sm text-text-muted tracking-widest font-semibold">05</span>
+                                    <span class="font-stark text-xs text-text-muted tracking-widest font-semibold">05</span>
                                     <div class="h-[1px] w-8 bg-border-subtle"></div>
                                     <span
                                         class="font-label-sm text-text-muted uppercase tracking-wider font-semibold">Data
@@ -1774,7 +1989,7 @@
 
                 <!-- Freelance & Client Solutions Showcase (vha.lokh-inspired design) -->
                 <div id="freelance"
-                    class="mt-20 scroll-mt-24 p-8 md:p-12 luxury-border bg-gradient-to-br from-[#f8fafc] via-white to-[#eef2ff] dark:from-[#0b1120] dark:via-[#0f172a] dark:to-[#17153b] border border-indigo-200/80 dark:border-indigo-500/30 shadow-xl shadow-indigo-950/[0.06] dark:shadow-black/40 relative overflow-hidden reveal reveal-fade-up">
+                    class="mt-10 md:mt-20 scroll-mt-24 p-5 md:p-12 luxury-border bg-gradient-to-br from-[#f8fafc] via-white to-[#eef2ff] dark:from-[#0b1120] dark:via-[#0f172a] dark:to-[#17153b] border border-indigo-200/80 dark:border-indigo-500/30 shadow-xl shadow-indigo-950/[0.06] dark:shadow-black/40 relative overflow-hidden reveal reveal-fade-up">
                     <!-- Subtle architectural grid & ambient indigo/cyan glow -->
                     <div class="absolute inset-0 pointer-events-none opacity-[0.35] dark:opacity-[0.12]"
                         style="background-image: linear-gradient(to right, rgba(99, 102, 241, 0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(99, 102, 241, 0.12) 1px, transparent 1px); background-size: 32px 32px;"
@@ -1787,10 +2002,10 @@
                     </div>
 
                     <div
-                        class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10 relative z-10">
+                        class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 md:gap-10 relative z-10">
                         <div class="max-w-2xl">
                             <!-- vha.lokh Brand Header Lockup -->
-                            <div class="flex flex-wrap items-center gap-3 mb-4">
+                            <div class="flex flex-wrap items-center gap-3 mb-3 md:mb-4">
                                 <div class="inline-flex items-center gap-2.5">
                                     <svg class="w-8 h-5 flex-shrink-0" viewBox="0 0 64 36" fill="none"
                                         aria-hidden="true">
@@ -1814,19 +2029,22 @@
                                     </div>
                                 </div>
                                 <div
-                                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-white/90 dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-indigo-500/30 shadow-sm">
+                                    class="hidden md:inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-white/90 dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-indigo-500/30 shadow-sm">
                                     <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
                                     <span>Accepting Engagements &bull; Mangaluru, IN</span>
                                 </div>
                             </div>
 
                             <h3
-                                class="font-sans text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">
+                                class="font-sans text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-2.5 md:mb-3">
                                 Web Solutions That <span
                                     class="bg-gradient-to-r from-[#4f46e5] via-[#6366f1] to-[#06b6d4] bg-clip-text text-transparent">Work
                                     for You.</span>
                             </h3>
-                            <p class="text-sm md:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                            <p class="md:hidden text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                                Custom websites, wedding portals, and digital solutions for small businesses and events.
+                            </p>
+                            <p class="hidden md:block text-sm md:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
                                 Alongside software engineering, I undertake select freelance engagements under my
                                 independent brand <a href="https://vhalokh.vercel.app/" target="_blank"
                                     rel="noopener noreferrer"
@@ -1836,31 +2054,30 @@
                                 small businesses, creators, and events.
                             </p>
 
-                            <div class="flex flex-wrap gap-2 text-xs text-slate-700 dark:text-slate-200">
+                            <div class="grid grid-cols-2 gap-1.5 md:flex md:flex-wrap md:gap-2 text-[11px] md:text-xs text-slate-700 dark:text-slate-200">
                                 <span
-                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-indigo-500/30 shadow-sm">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>Small Business Websites
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1.5 md:px-3 rounded-full bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-indigo-500/30 shadow-sm truncate">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0"></span><span class="truncate">Business Websites</span>
                                 </span>
                                 <span
-                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-indigo-500/30 shadow-sm">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>Wedding Portals &amp;
-                                    Cards
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1.5 md:px-3 rounded-full bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-indigo-500/30 shadow-sm truncate">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0"></span><span class="truncate">Wedding Portals</span>
                                 </span>
                                 <span
-                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-indigo-500/30 shadow-sm">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>Posters &amp; Marketing
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1.5 md:px-3 rounded-full bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-indigo-500/30 shadow-sm truncate">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-violet-500 shrink-0"></span><span class="truncate">Posters &amp; Branding</span>
                                 </span>
                                 <span
-                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-indigo-500/30 shadow-sm">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>Digital &amp; IT Support
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1.5 md:px-3 rounded-full bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-indigo-500/30 shadow-sm truncate">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-500 shrink-0"></span><span class="truncate">IT Support</span>
                                 </span>
                             </div>
                         </div>
 
-                        <!-- Right Column: Dark vha.lokh Studio Badge + Actions -->
-                        <div class="flex flex-col gap-3.5 w-full lg:w-72 flex-shrink-0">
+                        <!-- Right Column: Dark vha.lokh Studio Badge (Desktop) + Actions -->
+                        <div class="grid grid-cols-2 gap-2 md:flex md:flex-col md:gap-3.5 w-full lg:w-72 flex-shrink-0">
                             <div
-                                class="p-5 rounded-2xl bg-[#0b1120] text-white border border-indigo-500/30 shadow-xl text-center">
+                                class="hidden md:block p-5 rounded-2xl bg-[#0b1120] text-white border border-indigo-500/30 shadow-xl text-center">
                                 <svg class="w-10 h-6 mx-auto mb-2" viewBox="0 0 64 36" fill="none" aria-hidden="true">
                                     <path d="M6 6L20 30L34 6L48 30L58 14" stroke="url(#vhaShowcaseGrad)"
                                         stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
@@ -1871,18 +2088,18 @@
                                     &bull; Mangaluru, IN</div>
                             </div>
                             <a href="https://vhalokh.vercel.app/" target="_blank" rel="noopener noreferrer"
-                                class="px-7 py-3 rounded-xl font-medium text-sm bg-[#0f172a] text-white hover:bg-[#4f46e5] dark:bg-[#4f46e5] dark:hover:bg-[#6366f1] hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center justify-center gap-2 text-center group shadow-md">
-                                <span>Explore vha.lokh Projects</span>
+                                class="px-3 py-2.5 md:px-7 md:py-3 rounded-xl font-medium text-xs md:text-sm bg-[#0f172a] text-white hover:bg-[#4f46e5] dark:bg-[#4f46e5] dark:hover:bg-[#6366f1] hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center justify-center gap-1.5 md:gap-2 text-center group shadow-md whitespace-nowrap">
+                                <span>Explore vha.lokh</span>
                                 <span
-                                    class="material-symbols-outlined text-sm group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">north_east</span>
+                                    class="material-symbols-outlined text-xs md:text-sm group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">north_east</span>
                             </a>
                             <a href="#direct-contact"
-                                class="px-7 py-3 rounded-xl font-medium text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/80 text-slate-800 dark:text-slate-100 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center justify-center gap-2 text-center shadow-sm">
+                                class="px-3 py-2.5 md:px-7 md:py-3 rounded-xl font-medium text-xs md:text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/80 text-slate-800 dark:text-slate-100 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center justify-center gap-1.5 md:gap-2 text-center shadow-sm whitespace-nowrap">
                                 <span>Discuss a Project</span>
-                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                                <span class="material-symbols-outlined text-xs md:text-sm">arrow_forward</span>
                             </a>
                             <span
-                                class="text-[11px] text-slate-500 dark:text-slate-400 text-center flex items-center justify-center gap-1.5"><span
+                                class="hidden md:flex text-[11px] text-slate-500 dark:text-slate-400 text-center items-center justify-center gap-1.5"><span
                                     class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Live portfolio at <a
                                     href="https://vhalokh.vercel.app/" target="_blank" rel="noopener noreferrer"
                                     class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">vhalokh.vercel.app</a></span>
@@ -1891,33 +2108,56 @@
                 </div>
 
                 <!-- GitHub Archive Link -->
-                <div class="relative mt-20 py-20 overflow-hidden text-center reveal reveal-fade-up">
-                    <h3 class="font-playfair text-3xl italic text-text-muted mb-4">&amp; more open-source initiatives...
-                    </h3>
-                    <p class="text-sm text-text-muted max-w-md mx-auto mb-6">
-                        Explore additional utilities, algorithms, data analysis tools, and experimentation repositories
-                        on
-                        my GitHub.
-                    </p>
-                    <a href="https://github.com/Vedansh-Harish-Ail" target="_blank" rel="noopener noreferrer"
-                        class="btn-animate btn-invert-light px-8 py-3.5 rounded-full font-label-md text-sm inline-flex items-center gap-2 shadow-sm">
-                        <span>View GitHub Repositories</span>
-                        <span class="material-symbols-outlined text-sm">north_east</span>
-                    </a>
+                <div class="relative mt-10 py-10 md:mt-20 md:py-20 overflow-hidden text-center reveal reveal-fade-up">
+                    <!-- Giant Marvel-Font GitHub Watermark Background -->
+                    <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center z-0"
+                        aria-hidden="true">
+                        <span
+                            class="font-marvel font-black uppercase whitespace-nowrap text-[21vw] sm:text-[18vw] md:text-[13rem] lg:text-[16rem] leading-none tracking-[0.08em] text-[#650C09]/[0.08] dark:text-[#F7C700]/[0.08]">GITHUB</span>
+                    </div>
+                    <div class="relative z-10">
+                        <h3 class="font-playfair text-3xl italic text-text-muted mb-4">&amp; more open-source initiatives...
+                        </h3>
+                        <p class="text-sm text-text-muted max-w-md mx-auto mb-6">
+                            Explore additional utilities, algorithms, data analysis tools, and experimentation repositories
+                            on
+                            my GitHub.
+                        </p>
+                        <a href="https://github.com/Vedansh-Harish-Ail" target="_blank" rel="noopener noreferrer"
+                            class="btn-animate btn-invert-light px-8 py-3.5 rounded-full font-label-md text-sm inline-flex items-center gap-2 shadow-sm">
+                            <span>View GitHub Repositories</span>
+                            <span class="material-symbols-outlined text-sm">north_east</span>
+                        </a>
+                    </div>
                 </div>
             </section>
 
             <!-- 4. Professional Experience Timeline -->
-            <section class="py-16 border-t border-border-subtle" id="experience" aria-label="Professional Experience">
-                <div class="text-center mb-16 reveal reveal-fade-up">
-                    <span class="font-label-sm uppercase tracking-widest text-text-muted mb-3 block">— CAREER
+            <section class="relative py-10 md:py-12 border-t border-border-subtle" id="experience" aria-label="Professional Experience">
+                <!-- Full-Bleed Vintage Yellow-Tinted Spider-Man Comic Background -->
+                <div class="pointer-events-none absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-screen -z-10 overflow-hidden" aria-hidden="true">
+                    <img src="assets/mcu/skills-comic-bg.jpg" alt=""
+                        class="w-full h-full object-cover object-center opacity-[0.28] dark:opacity-[0.18] contrast-110 mix-blend-multiply dark:mix-blend-normal select-none" loading="lazy" />
+                    <div class="absolute inset-0 bg-gradient-to-b from-[#FCF8EC]/80 via-transparent to-[#FCF8EC]/85 dark:from-[#10110F]/80 dark:via-transparent dark:to-[#10110F]/85"></div>
+                </div>
+                <div class="text-center mb-10 reveal reveal-fade-up">
+                    <!-- 3D Emerald Stained-Glass Crest (Exact PNG -> 3JS 3D Model) -->
+                    <button id="avengers-emerald-3d" type="button" aria-label="Emerald Legacy 3D Model"
+                        title="Whatever it takes."
+                        data-mcu-3d-png="assets/mcu/avengers_emerald.png"
+                        class="relative w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
+                        data-mcu-quote="Whatever it takes. — Career Timeline">
+                        <img src="assets/mcu/avengers_emerald.png" alt="Emerald Avengers Emblem"
+                            class="w-full h-full object-contain transition-opacity duration-300" loading="lazy" />
+                    </button>
+                    <span class="font-label-sm uppercase tracking-widest text-text-muted mb-3 block">— SACRED TIMELINE &middot; CAREER
                         JOURNEY</span>
-                    <h2 class="font-playfair text-4xl md:text-5xl text-foreground font-bold mb-4">Professional
+                    <h2 class="font-strange text-4xl md:text-5xl text-foreground font-bold mb-4">Professional
                         Experience
                     </h2>
-                    <p class="text-text-muted text-sm md:text-base max-w-xl mx-auto leading-relaxed">
-                        Demonstrated background across software development, web engineering, quality assurance, and
-                        independent client solutions.
+                    <p class="font-strange text-lg md:text-xl max-w-2xl mx-auto leading-relaxed tracking-wide text-[#5A1829] dark:text-[#E5989B]">
+                        &ldquo;I&rsquo;ve seen 14 million ways to debug this &mdash; here are the ones that shipped.&rdquo;
+                        <span class="block sm:inline text-xs md:text-sm uppercase tracking-widest text-[#8F7332] dark:text-[#B49A55] sm:ml-2 mt-1 sm:mt-0">&mdash; Doctor Strange</span>
                     </p>
                 </div>
 
@@ -2085,7 +2325,7 @@
                             <div
                                 class="hidden md:flex flex-col items-end justify-start w-1/2 pr-10 lg:pr-14 text-right pt-7">
                                 <span
-                                    class="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#644a40]/10 dark:bg-primary/20 text-[#644a40] dark:text-primary border border-[#644a40]/30 dark:border-primary/30 mb-2 shadow-sm">2025
+                                    class="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#650C09]/10 dark:bg-primary/20 text-[#650C09] dark:text-primary border border-[#B87D0E]/55 dark:border-primary/30 mb-2 shadow-sm">2025
                                     – Present</span>
                                 <span class="text-base font-semibold text-foreground">Freelance Developer &amp;
                                     Solutions</span>
@@ -2250,44 +2490,63 @@
             </section>
 
             <!-- 5. Education & Certifications -->
-            <section class="py-16 border-t border-border-subtle" id="education"
+            <section class="relative py-10 md:py-16 border-t border-border-subtle overflow-hidden" id="education"
                 aria-label="Education and Certifications">
-                <div class="text-center mb-16 reveal reveal-fade-up">
-                    <span class="font-label-sm uppercase tracking-widest text-text-muted mb-3 block">—
-                        CREDENTIALS</span>
-                    <h2 class="font-playfair text-4xl md:text-5xl text-foreground font-bold">Education &amp;
-                        Certifications
-                    </h2>
+                <!-- Corner Spider-Web (Top Right) -->
+                <div class="pointer-events-none absolute top-0 right-0 w-44 h-52 sm:w-56 sm:h-64 opacity-25 dark:opacity-35 select-none" aria-hidden="true">
+                    <img src="assets/mcu/spider_web.png" alt="" class="w-full h-full object-contain object-right-top dark:invert" loading="lazy" />
+                </div>
+                <!-- Corner Spider-Web (Top Right) -->
+                <div class="pointer-events-none absolute top-0 right-0 w-44 h-52 sm:w-56 sm:h-64 opacity-25 dark:opacity-35 select-none" aria-hidden="true">
+                    <img src="assets/mcu/spider_web.png" alt="" class="w-full h-full object-contain object-right-top dark:invert" loading="lazy" />
+                </div>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-12 reveal reveal-fade-up">
+                    <!-- 3D Stormbreaker (Exact PNG -> 3JS 3D Model, Tall Left Placement) -->
+                    <button id="stormbreaker-3d" type="button" aria-label="Stormbreaker 3D Model"
+                        title="Behold, the production build!"
+                        data-mcu-3d-png="assets/mcu/stormbreaker.png"
+                        class="relative w-24 h-40 sm:w-28 sm:h-48 flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
+                        data-mcu-quote="Behold, the production build! — Verified Credentials">
+                        <img src="assets/mcu/stormbreaker.png" alt="Stormbreaker"
+                            class="w-full h-full object-contain transition-opacity duration-300" loading="lazy" />
+                    </button>
+                    <div class="text-center sm:text-left">
+                        <span class="font-label-sm uppercase tracking-widest text-text-muted mb-3 block">—
+                            CREDENTIALS</span>
+                        <h2 class="font-strange text-4xl md:text-5xl text-foreground font-bold">Education &amp;
+                            Certifications
+                        </h2>
+                    </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-8 max-w-5xl mx-auto">
                     <!-- Education Card -->
                     <div
-                        class="p-10 bg-surface-container border border-border-subtle luxury-border hover-lift flex flex-col justify-between">
+                        class="p-5 md:p-10 bg-surface-container border border-border-subtle luxury-border hover-lift flex flex-col justify-between">
                         <div>
-                            <div class="flex justify-between items-start mb-6">
+                            <div class="flex justify-between items-start mb-4 md:mb-6">
                                 <div
-                                    class="w-12 h-12 rounded-2xl bg-surface-variant flex items-center justify-center text-primary">
-                                    <span class="material-symbols-outlined text-2xl">school</span>
+                                    class="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-surface-variant flex items-center justify-center text-primary">
+                                    <span class="material-symbols-outlined text-xl md:text-2xl">school</span>
                                 </div>
                                 <span
-                                    class="px-4 py-1 border border-border-subtle rounded-full text-xs font-semibold text-text-muted uppercase">Completed</span>
+                                    class="px-3 md:px-4 py-1 border border-border-subtle rounded-full text-[11px] md:text-xs font-semibold text-text-muted uppercase">Completed</span>
                             </div>
-                            <h3 class="font-playfair text-3xl font-bold text-foreground mb-1">Master of Computer
+                            <h3 class="font-playfair text-xl md:text-3xl font-bold text-foreground mb-1">Master of Computer
                                 Applications</h3>
-                            <p class="font-body-md text-text-muted mb-2">St. Agnes College (Autonomous), Mangaluru</p>
-                            <p class="text-xs font-semibold text-primary mb-6">CGPA: 8.33 • Completed</p>
+                            <p class="font-body-md text-xs md:text-base text-text-muted mb-1.5 md:mb-2">St. Agnes College (Autonomous), Mangaluru</p>
+                            <p class="text-xs font-semibold text-primary mb-4 md:mb-6">CGPA: 8.33 • Completed</p>
 
-                            <div class="h-[1px] w-full bg-border-subtle mb-6"></div>
+                            <div class="h-[1px] w-full bg-border-subtle mb-4 md:mb-6"></div>
 
-                            <h4 class="font-playfair text-2xl font-bold text-foreground mb-1">Bachelor of Computer
+                            <h4 class="font-playfair text-lg md:text-2xl font-bold text-foreground mb-1">Bachelor of Computer
                                 Applications</h4>
-                            <p class="font-body-md text-text-muted mb-2">Dr. P.D.P. - P.S.P. Government First Grade
+                            <p class="font-body-md text-xs md:text-base text-text-muted mb-1.5 md:mb-2">Dr. P.D.P. - P.S.P. Government First Grade
                                 College
                             </p>
                             <p class="text-xs font-semibold text-primary">CGPA: 7.87 • Class of 2024</p>
                         </div>
-                        <p class="text-xs text-text-muted mt-8 pt-4 border-t border-border-subtle">
+                        <p class="hidden md:block text-xs text-text-muted mt-8 pt-4 border-t border-border-subtle">
                             Rigorous computer science curriculum emphasizing Data Structures &amp; Algorithms,
                             Object-Oriented Software Design, Database Management Systems, and Software Engineering
                             methodologies.
@@ -2296,22 +2555,22 @@
 
                     <!-- Verified Certifications Card -->
                     <div
-                        class="p-10 bg-surface-container border border-border-subtle luxury-border hover-lift flex flex-col justify-between">
+                        class="p-5 md:p-10 bg-surface-container border border-border-subtle luxury-border hover-lift flex flex-col justify-between">
                         <div>
-                            <div class="flex justify-between items-start mb-6">
+                            <div class="flex justify-between items-start mb-4 md:mb-6">
                                 <div
-                                    class="w-12 h-12 rounded-2xl bg-surface-variant flex items-center justify-center text-primary">
-                                    <span class="material-symbols-outlined text-2xl">workspace_premium</span>
+                                    class="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-surface-variant flex items-center justify-center text-primary">
+                                    <span class="material-symbols-outlined text-xl md:text-2xl">workspace_premium</span>
                                 </div>
                                 <span
-                                    class="px-4 py-1 border border-border-subtle rounded-full text-xs font-semibold text-text-muted uppercase">Verified</span>
+                                    class="px-3 md:px-4 py-1 border border-border-subtle rounded-full text-[11px] md:text-xs font-semibold text-text-muted uppercase">Verified</span>
                             </div>
-                            <h3 class="font-playfair text-3xl font-bold text-foreground mb-2">Technical Certifications
+                            <h3 class="font-playfair text-xl md:text-3xl font-bold text-foreground mb-3 md:mb-2">Technical Certifications
                             </h3>
-                            <p class="font-body-md text-text-muted mb-6">Industry simulations and accredited training
+                            <p class="hidden md:block font-body-md text-text-muted mb-6">Industry simulations and accredited training
                                 programs:</p>
 
-                            <ul class="space-y-3.5 text-sm text-text-muted">
+                            <ul class="space-y-2.5 md:space-y-3.5 text-xs md:text-sm text-text-muted">
                                 <li class="flex items-start gap-2.5">
                                     <span
                                         class="material-symbols-outlined text-primary text-base mt-0.5">verified</span>
@@ -2358,45 +2617,36 @@
             </section>
 
             <!-- 6. About Me / Philosophy Section with Interactive Spotlight -->
-            <section class="py-16 bg-surface-container luxury-border px-6 md:px-16 my-16 border border-border-subtle"
+            <section class="py-10 md:py-16 bg-surface-container luxury-border px-6 md:px-16 my-8 md:my-16 border border-border-subtle"
                 id="about" aria-label="About Vedansh Harish Ail">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal reveal-fade-up">
-                    <!-- Interactive Spotlight Column -->
+                    <!-- Static Portrait Column -->
                     <div class="lg:col-span-5 flex flex-col items-center justify-center w-full">
-                        <div
-                            class="spotlight-image-container relative w-full aspect-[4/5] max-w-sm select-none cursor-pointer">
-                            <!-- Cartoon Base Image -->
-                            <img src="assets/cartoon_portrait.png" alt="Vedansh Harish Ail illustrated avatar"
-                                class="absolute inset-0 w-full h-full object-contain pointer-events-none" width="800"
-                                height="1200" />
-
-                            <!-- Real Photo Revealed with Brush Stroke Mask -->
-                            <div class="spotlight-reveal-wrapper absolute inset-0 w-full h-full pointer-events-none"
-                                style="
-                               -webkit-mask-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAR0AAACnCAYAAAAsTIjcAAAFcElEQVR4Ae3BCXYrR4IEQQ8IBxdPHj3T1GuInxtQqCWz4GZIkiSdVpCWK/cJ78pjwvPKu6AhBJ1F+V74WYHwszK+cFM+Czpc0GzKMgGK/i1od0GjKzpC0CaCRlSWCR8VbS3oIUGjKcuEj4r2FvSroNEUnVHQfwWNpujMwosLGk3RqwovIGhv5Sa8K9K7cHJBayvScuHkgtZQpPWFEwp6RpH2FyYWtFSR1hPelceEyQQtUaT7hOXKfcJErkjaSnhO+KicwBVJswgfFQiTCXpGkb4W9KWgpYp0n6D/CXpEkZ4XXljQT4q0vfBCgv5UpGOFEwsq0tjCiYTXVKS5hJO48lqKpEOF11GkOYUTuXA+BcpHRdIQwvyKdE7hhMKcivRawkmEeRTptYUTCGMqkn4SJhXGUSQtESYSxlAkrSEMLhyvSNpKGEw4XpG0hzCAcLwiaW/hIGEMRdIRws7COIqkI4UdhHEUSaMIGwnHKpJGF1YU9lUkzSqs4IIk3aes4MJ+iqSXd2E/QdLLC+MpkkYRoLwLKwhjKJJGFlYS9lEkzS6sIGyrSDqT8KQLknS/8qQL2ymS9IcLkrSjsJ0i6czCAmFbRdLZhQeEYxRJZxR+EY5TJJ1V+EZYX/kofK1IOrPwhSvbK5L0j7COIkmfhT9cWaZsJ3xWJJ1CeFxZT7hfkTSb8Icr+wuPK5KOElZ0ZR9huSLpNMJy5Sasq0gaVXhCOF6RNKvwoHCcIukswp3CMYqkswl3CPsqks4s/OKCJK2n/OKCJO3ogiStq/wgHKNIOrvwhQuStI3yhQuStKMLYwuSZhW+EI5TvhY+K5JmE74Q5lEkzSb84cqxiqSXEvZRJM0m3JTnhH9cWU+RNLuwsfCcImlGAcpn4XvlOeH/XJH0qsJjwrvyhAvLFUmvKDwu/CM8p0iaUVhP+Vn4lyuS9JzwgL94zhvwBvyNpJm8cZCwviJpdOEg4XlF0kzCgS5IejXlQBckvaJykDCeImlPYUdhf0XSaMJOwr6KpJGFjV2QpB2F/RRJewvvyv3ChsI2iqSRhJvyvbCxsI0iaTZhBxckCcJOwjaKpLWE75X1hB2EYxRJS4XHlfuFDYVxFEmPCMuVn4WNhPEUSUuFx5XvhZWFMRVJS4VlytfCisKYiqRnhOXKZ2ElfzGeIulZbyz3BrwBf/MurOiKJH0tbOCCJO0o7KdI2kMYWFhXkXSUMIGwjiJpFGFgYR1F0mjCgMI6iqRRhYGE5xRJswgDCM8pkmYTDnRhuSJJD7ryuCJJC4XHFEkzCwe7IOlVhAGEx5Vlws+KpK2Fg4WxFUlrCgcLxyqS9hYOFLZTJI0qHOTKckWSHnRhmSJJC1x4XJGkhS5I0o4uPC5I0kJhPUXSLMJBrjymSJpBgDKgcJ8iaRbho/JROFC4T1lPWKZIry3clK+FwYX7lMeE9RVJ/y/clHdhEuE+5Xthe0XSv4VJhbEVSV8JkwpjKpJ+EyYUxlKk1xDeleeFiYRxFK0pLFO0l/BRWS5MIoyhaA9hHUVrCp+Vx4UJhDEU7Slsp2iJ8LVyvzCBMIaiI4VtFf0m/Kz8LEwijKOMKSxX5hS2VfSd8LvyUZhIGFMZTxhH2U/YR7kJjynnFE4ozKkcI8ytPCeMr5xPOJEwp3KMcE7leWFM5TzCCYR5lf2E11IeF8ZXziFMLMytPC/oN+V3YR7lo/CufBZuyljChML8yjJBS5XPwnzKTViuHCdMJkivrdyEdZV9hIkESeUmbKNsK0ziLyS9AX8DYTtvwBvwN9t4YxJB0hHKZ+GmPCZMIkg6UnkX7lM+C5IkSZIkSZIkSZIkSZIkSZIkSZKkqQXpeeUmSD+4IK2rSD/4Dy6h2Ogvi2ctAAAAAElFTkSuQmCC');
-                               -webkit-mask-repeat: no-repeat;
-                               -webkit-mask-size: 0px 0px;
-                               mask-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAR0AAACnCAYAAAAsTIjcAAAFcElEQVR4Ae3BCXYrR4IEQQ8IBxdPHj3T1GuInxtQqCWz4GZIkiSdVpCWK/cJ78pjwvPKu6AhBJ1F+V74WYHwszK+cFM+Czpc0GzKMgGK/i1od0GjKzpC0CaCRlSWCR8VbS3oIUGjKcuEj4r2FvSroNEUnVHQfwWNpujMwosLGk3RqwovIGhv5Sa8K9K7cHJBayvScuHkgtZQpPWFEwp6RpH2FyYWtFSR1hPelceEyQQtUaT7hOXKfcJErkjaSnhO+KicwBVJswgfFQiTCXpGkb4W9KWgpYp0n6D/CXpEkZ4XXljQT4q0vfBCgv5UpGOFEwsq0tjCiYTXVKS5hJO48lqKpEOF11GkOYUTuXA+BcpHRdIQwvyKdE7hhMKcivRawkmEeRTptYUTCGMqkn4SJhXGUSQtESYSxlAkrSEMLhyvSNpKGEw4XpG0hzCAcLwiaW/hIGEMRdIRws7COIqkI4UdhHEUSaMIGwnHKpJGF1YU9lUkzSqs4IIk3aes4MJ+iqSXd2E/QdLLC+MpkkYRoLwLKwhjKJJGFlYS9lEkzS6sIGyrSDqT8KQLknS/8qQL2ymS9IcLkrSjsJ0i6czCAmFbRdLZhQeEYxRJZxR+EY5TJJ1V+EZYX/kofK1IOrPwhSvbK5L0j7COIkmfhT9cWaZsJ3xWJJ1CeFxZT7hfkTSb8Icr+wuPK5KOElZ0ZR9huSLpNMJy5Sasq0gaVXhCOF6RNKvwoHCcIukswp3CMYqkswl3CPsqks4s/OKCJK2n/OKCJO3ogiStq/wgHKNIOrvwhQuStI3yhQuStKMLYwuSZhW+EI5TvhY+K5JmE74Q5lEkzSb84cqxiqSXEvZRJM0m3JTnhH9cWU+RNLuwsfCcImlGAcpn4XvlOeH/XJH0qsJjwrvyhAvLFUmvKDwu/CM8p0iaUVhP+Vn4lyuS9JzwgL94zhvwBvyNpJm8cZCwviJpdOEg4XlF0kzCgS5IejXlQBckvaJykDCeImlPYUdhf0XSaMJOwr6KpJGFjV2QpB2F/RRJewvvyv3ChsI2iqSRhJvyvbCxsI0iaTZhBxckCcJOwjaKpLWE75X1hB2EYxRJS4XHlfuFDYVxFEmPCMuVn4WNhPEUSUuFx5XvhZWFMRVJS4VlytfCisKYiqRnhOXKZ2ElfzGeIulZbyz3BrwBf/MurOiKJH0tbOCCJO0o7KdI2kMYWFhXkXSUMIGwjiJpFGFgYR1F0mjCgMI6iqRRhYGE5xRJswgDCM8pkmYTDnRhuSJJD7ryuCJJC4XHFEkzCwe7IOlVhAGEx5Vlws+KpK2Fg4WxFUlrCgcLxyqS9hYOFLZTJI0qHOTKckWSHnRhmSJJC1x4XJGkhS5I0o4uPC5I0kJhPUXSLMJBrjymSJpBgDKgcJ8iaRbho/JROFC4T1lPWKZIry3clK+FwYX7lMeE9RVJ/y/clHdhEuE+5Xthe0XSv4VJhbEVSV8JkwpjKpJ+EyYUxlKk1xDeleeFiYRxFK0pLFO0l/BRWS5MIoyhaA9hHUVrCp+Vx4UJhDEU7Slsp2iJ8LVyvzCBMIaiI4VtFf0m/Kz8LEwijKOMKSxX5hS2VfSd8LvyUZhIGFMZTxhH2U/YR7kJjynnFE4ozKkcI8ytPCeMr5xPOJEwp3KMcE7leWFM5TzCCYR5lf2E11IeF8ZXziFMLMytPC/oN+V3YR7lo/CufBZuyljChML8yjJBS5XPwnzKTViuHCdMJkivrdyEdZV9hIkESeUmbKNsK0ziLyS9AX8DYTtvwBvwN9t4YxJB0hHKZ+GmPCZMIkg6UnkX7lM+C5IkSZIkSZIkSZIkSZIkSZIkSZKkqQXpeeUmSD+4IK2rSD/4Dy6h2Ogvi2ctAAAAAElFTkSuQmCC');
-                               mask-repeat: no-repeat;
-                               mask-size: 0px 0px;
-                             ">
-                                <img src="assets/real_pic_nobg.png" alt="Vedansh Harish Ail real photograph"
-                                    class="absolute inset-0 w-full h-full object-contain origin-center"
-                                    style="transform: scale(1.03) translate(0px, -48px);" width="1024" height="1024" />
-                            </div>
+                        <div class="relative w-full aspect-[4/5] max-w-sm select-none">
+                            <img src="assets/mcu/spider_lightning.png" alt=""
+                                class="pointer-events-none absolute -top-2 left-3 w-28 sm:w-32 h-auto object-contain z-10"
+                                loading="lazy" aria-hidden="true" />
+                            <img src="assets/cartoon_portrait.png" alt="Vedansh Harish Ail portrait"
+                                class="w-full h-full object-contain" width="800" height="1200" loading="lazy" />
                         </div>
-                        <span class="text-xs text-text-muted mt-3 italic flex items-center gap-1">
-                            <span class="material-symbols-outlined text-xs">touch_app</span> Hover or drag cursor over
-                            image
-                            to reveal
-                        </span>
                     </div>
 
                     <!-- Text Narrative -->
                     <div class="lg:col-span-7 flex flex-col justify-center">
-                        <span class="font-label-sm uppercase tracking-widest text-text-muted mb-4 block">— BACKGROUND
-                            &amp;
-                            PHILOSOPHY</span>
+                        <div class="flex items-center gap-3 mb-4">
+                            <!-- 3D Scarlet Witch Crown (Exact PNG -> 3JS 3D Model, Useful: Toggles Light/Dark Reality) -->
+                            <button id="scarlet-crown-3d" type="button" aria-label="Scarlet Witch 3D Crown — Toggle Light/Dark Theme"
+                                title="Reality is just another environment. (Click to switch theme)"
+                                data-mcu-3d-png="assets/mcu/scarlet_crown.png"
+                                class="relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
+                                data-mcu-quote="Reality is just another environment. — Theme Shifted">
+                                <img src="assets/mcu/scarlet_crown.png" alt="Scarlet Witch Crown"
+                                    class="w-full h-full object-contain transition-opacity duration-300" loading="lazy" />
+                            </button>
+                            <span class="font-label-sm uppercase tracking-widest text-text-muted block">— BACKGROUND
+                                &amp;
+                                PHILOSOPHY</span>
+                        </div>
                         <h2 class="font-playfair text-3xl md:text-4xl text-foreground font-bold mb-6">
                             Bridging Software Engineering &amp; Quality Assurance.
                         </h2>
@@ -2408,35 +2658,42 @@
                                 from
                                 Dr. P.D.P. - P.S.P. Government First Grade College.
                             </p>
-                            <p>
-                                My professional passion sits at the convergence of <strong>scalable full-stack
-                                    engineering</strong> and <strong>meticulous quality engineering</strong>. Rather
-                                than
-                                viewing development and testing as isolated disciplines, I believe that building
-                                reliable
-                                digital systems requires clean software architecture, proactive automated regression
-                                suites,
-                                and disciplined database design from day one.
-                            </p>
-                            <p>
-                                Whether building Web3 supply chain platforms, localized e-governance systems with
-                                Kannada
-                                translation, dynamic browser applications, or automated web scrapers, my goal is always
-                                to
-                                deliver software that is technically resilient, easy to maintain, and truly useful.
-                            </p>
-                            <p>
-                                Complementing my engineering projects, I independently operate <a
-                                    href="https://vhalokh.vercel.app" target="_blank" rel="noopener noreferrer"
-                                    class="font-bold text-primary hover:underline inline-flex items-center gap-0.5"><span>vha.lokh</span><span
-                                        class="material-symbols-outlined text-xs">north_east</span></a> — a
-                                freelance digital practice where I partner with small businesses and individuals. Under
-                                this
-                                banner, I develop responsive websites for local enterprises, create bespoke digital
-                                wedding
-                                portals and invitation cards, design visual marketing posters, and provide hands-on IT
-                                support.
-                            </p>
+                            <div id="about-more-mobile" class="hidden md:block space-y-4">
+                                <p>
+                                    My professional passion sits at the convergence of <strong>scalable full-stack
+                                        engineering</strong> and <strong>meticulous quality engineering</strong>. Rather
+                                    than
+                                    viewing development and testing as isolated disciplines, I believe that building
+                                    reliable
+                                    digital systems requires clean software architecture, proactive automated regression
+                                    suites,
+                                    and disciplined database design from day one.
+                                </p>
+                                <p>
+                                    Whether building Web3 supply chain platforms, localized e-governance systems with
+                                    Kannada
+                                    translation, dynamic browser applications, or automated web scrapers, my goal is always
+                                    to
+                                    deliver software that is technically resilient, easy to maintain, and truly useful.
+                                </p>
+                                <p>
+                                    Complementing my engineering projects, I independently operate <a
+                                        href="https://vhalokh.vercel.app" target="_blank" rel="noopener noreferrer"
+                                        class="font-bold text-primary hover:underline inline-flex items-center gap-0.5"><span>vha.lokh</span><span
+                                            class="material-symbols-outlined text-xs">north_east</span></a> — a
+                                    freelance digital practice where I partner with small businesses and individuals. Under
+                                    this
+                                    banner, I develop responsive websites for local enterprises, create bespoke digital
+                                    wedding
+                                    portals and invitation cards, design visual marketing posters, and provide hands-on IT
+                                    support.
+                                </p>
+                            </div>
+                            <button id="about-read-more-btn" type="button" aria-expanded="false" aria-controls="about-more-mobile"
+                                onclick="var el=document.getElementById('about-more-mobile');var open=el.classList.toggle('hidden');this.setAttribute('aria-expanded',String(!open));this.querySelector('span').textContent=open?'Read more ↓':'Show less ↑';"
+                                class="md:hidden inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold border border-[#A70104]/50 text-[#650C09] dark:border-[#F7C700]/50 dark:text-[#F7C700] bg-[#FCF8EC] dark:bg-[#2A1815] cursor-pointer">
+                                <span>Read more ↓</span>
+                            </button>
                         </div>
                         <div class="mt-8 flex items-center gap-4">
                             <div class="w-12 h-[2px] bg-primary"></div>
@@ -2449,7 +2706,7 @@
             </section>
 
             <!-- 7. Professional Resume Section -->
-            <section class="py-16 border-t border-border-subtle" id="resume" aria-label="Resume Download">
+            <section class="py-10 md:py-16 border-t border-border-subtle" id="resume" aria-label="Resume Download">
                 <div
                     class="max-w-4xl mx-auto p-10 md:p-14 bg-surface-container luxury-border border border-border-subtle hover-lift">
                     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
@@ -2499,18 +2756,39 @@
             </section>
 
             <!-- 8. Direct Contact Section -->
-            <section class="py-16 border-t border-border-subtle reveal reveal-fade-up" id="contact"
+            <section class="relative py-10 md:py-16 border-t border-border-subtle reveal reveal-fade-up overflow-hidden" id="contact"
                 aria-label="Contact Vedansh Harish Ail">
+                <!-- Corner Spider-Web (Top Left, Mirrored) -->
+                <div class="pointer-events-none absolute top-0 left-0 w-56 h-72 sm:w-80 sm:h-96 md:w-96 md:h-[28rem] opacity-40 dark:opacity-45 select-none" aria-hidden="true">
+                    <img src="assets/mcu/spider_web.png" alt="" class="w-full h-full object-contain object-left-top -scale-x-100 dark:invert" loading="lazy" />
+                </div>
                 <div id="direct-contact" class="max-w-4xl mx-auto">
                     <div
-                        class="p-10 md:p-16 bg-surface-container luxury-border border border-border-subtle flex flex-col md:flex-row gap-12 items-start">
+                        class="p-5 sm:p-8 md:p-16 bg-surface-container luxury-border border border-border-subtle flex flex-col md:flex-row gap-6 md:gap-12 items-start">
                         <div class="flex-1">
-                            <span class="font-label-sm uppercase tracking-widest text-text-muted mb-3 block">— GET IN
-                                TOUCH</span>
-                            <h2 class="font-playfair text-4xl md:text-5xl mb-6 text-foreground font-bold">Have a project
+                            <div class="flex items-center gap-3 mb-2 md:mb-3">
+                                <!-- 3D Infinity Gauntlet (Exact PNG -> 3JS 3D Model, Useful: Focus Contact Form) -->
+                                <button id="infinity-gauntlet-3d" type="button" aria-label="Infinity Gauntlet — Start a Message"
+                                    title="Six disciplines. One unified stack. (Click to compose message)"
+                                    data-mcu-3d-png="assets/mcu/infinity_gauntlet.png"
+                                    class="relative w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
+                                    data-mcu-quote="Six disciplines. One unified stack. — Ready to Collaborate">
+                                    <img src="assets/mcu/infinity_gauntlet.png" alt="Infinity Gauntlet"
+                                        class="w-full h-full object-contain transition-opacity duration-300" loading="lazy" />
+                                </button>
+                                <span class="font-label-sm uppercase tracking-widest text-text-muted block">— GET IN
+                                    TOUCH</span>
+                            </div>
+                            <h2 class="font-strange text-2xl sm:text-3xl md:text-5xl mb-3 md:mb-6 text-foreground font-bold">Have a project
                                 or
                                 opportunity?</h2>
-                            <p class="font-body-md text-text-muted leading-relaxed mb-8">
+                            <p class="md:hidden text-xs text-text-muted leading-relaxed mb-4">
+                                Open to full-stack &amp; QA roles, plus freelance solutions via <a
+                                    href="https://vhalokh.vercel.app" target="_blank" rel="noopener noreferrer"
+                                    class="font-bold text-primary hover:underline inline-flex items-center gap-0.5"><span>vha.lokh</span><span
+                                        class="material-symbols-outlined text-[11px]">north_east</span></a>.
+                            </p>
+                            <p class="hidden md:block font-body-md text-text-muted leading-relaxed mb-8">
                                 I am open to full-stack development, software engineering, and quality engineering
                                 roles, as
                                 well as select freelance projects and digital solutions via <a
@@ -2519,29 +2797,29 @@
                                         class="material-symbols-outlined text-xs">north_east</span></a>. Send
                                 a message and I will reply promptly.
                             </p>
-                            <div class="space-y-4 text-sm text-text-muted">
-                                <div class="flex items-center gap-3">
-                                    <span class="material-symbols-outlined text-primary text-lg">mail</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 md:block gap-2.5 md:space-y-4 text-xs md:text-sm text-text-muted">
+                                <div class="flex items-center gap-2.5 md:gap-3">
+                                    <span class="material-symbols-outlined text-primary text-base md:text-lg">mail</span>
                                     <a href="mailto:ailvedansh@gmail.com"
-                                        class="hover:text-foreground transition-colors">ailvedansh@gmail.com</a>
+                                        class="hover:text-foreground transition-colors truncate">ailvedansh@gmail.com</a>
                                 </div>
-                                <div class="flex items-center gap-3">
-                                    <span class="material-symbols-outlined text-primary text-lg">public</span>
+                                <div class="flex items-center gap-2.5 md:gap-3">
+                                    <span class="material-symbols-outlined text-primary text-base md:text-lg">public</span>
                                     <a href="https://vhalokh.vercel.app" target="_blank" rel="noopener noreferrer"
                                         class="hover:text-foreground transition-colors flex items-center gap-1">
                                         <span>vhalokh.vercel.app</span>
                                         <span class="material-symbols-outlined text-xs">north_east</span>
                                     </a>
                                 </div>
-                                <div class="flex items-center gap-3">
-                                    <span class="material-symbols-outlined text-primary text-lg">location_on</span>
+                                <div class="flex items-center gap-2.5 md:gap-3">
+                                    <span class="material-symbols-outlined text-primary text-base md:text-lg">location_on</span>
                                     <span>Mangaluru, Karnataka, India</span>
                                 </div>
-                                <div class="flex items-center gap-3">
-                                    <span class="material-symbols-outlined text-primary text-lg">link</span>
+                                <div class="flex items-center gap-2.5 md:gap-3">
+                                    <span class="material-symbols-outlined text-primary text-base md:text-lg">link</span>
                                     <a href="https://linkedin.com/in/vedansh-harish-ail" target="_blank"
                                         rel="noopener noreferrer"
-                                        class="hover:text-foreground transition-colors">linkedin.com/in/vedansh-harish-ail</a>
+                                        class="hover:text-foreground transition-colors truncate">linkedin.com/in/vedansh-harish-ail</a>
                                 </div>
                             </div>
                         </div>
@@ -2551,7 +2829,7 @@
                             <iframe name="contact_hidden_iframe" id="contact_hidden_iframe" class="hidden"
                                 style="display:none;" aria-hidden="true"></iframe>
 
-                            <form id="contact-form" class="space-y-6"
+                            <form id="contact-form" class="space-y-4 md:space-y-6"
                                 action="https://formsubmit.io/send/ailvedansh@gmail.com" method="POST"
                                 target="contact_hidden_iframe">
                                 <!-- FormSubmit Configuration & Anti-Spam Honeypot -->
@@ -2601,12 +2879,12 @@
                                 <p id="success-msg"
                                     class="hidden text-emerald-600 dark:text-emerald-400 font-medium text-sm mt-3 flex items-center justify-center gap-2 text-center">
                                     <span class="material-symbols-outlined text-base">check_circle</span>
-                                    <span>Your message has been submitted. Thank you!</span>
+                                    <span>Message received &mdash; everything is proceeding according to plan. Thank you!</span>
                                 </p>
                                 <p id="error-msg"
                                     class="hidden text-rose-600 dark:text-rose-400 font-medium text-sm mt-3 flex items-center justify-center gap-2 text-center">
                                     <span class="material-symbols-outlined text-lg">error</span>
-                                    <span>Submission error. Please try again or email directly to
+                                    <span>Timeline glitch! Please try again or email directly to
                                         ailvedansh@gmail.com.</span>
                                 </p>
                             </form>
@@ -2620,13 +2898,17 @@
     </main>
 
     <!-- 9. Footer Section -->
-    <footer class="w-full relative overflow-hidden bg-background border-t border-border-subtle mt-24"
+    <footer class="w-full relative overflow-hidden bg-background border-t border-border-subtle mt-12 md:mt-24"
         aria-label="Footer">
+        <!-- Corner Spider-Web (Top Right) -->
+        <div class="pointer-events-none absolute top-0 right-0 w-44 h-52 sm:w-56 sm:h-64 opacity-25 dark:opacity-35 select-none" aria-hidden="true">
+            <img src="assets/mcu/spider_web.png" alt="" class="w-full h-full object-contain object-right-top invert" loading="lazy" />
+        </div>
         <div class="absolute inset-0 pointer-events-none flex items-center justify-center opacity-5 select-none"
             aria-hidden="true">
-            <span class="font-black text-[18vw] whitespace-nowrap text-foreground tracking-tighter">VEDANSH</span>
+            <span class="font-marvel font-black text-[18vw] whitespace-nowrap text-foreground tracking-[0.08em]">VEDANSH</span>
         </div>
-        <div class="max-w-screen-2xl mx-auto px-6 md:px-12 py-16 md:py-24 relative z-10">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12 py-10 md:py-24 relative z-10">
             <div class="flex flex-col md:flex-row justify-between items-start gap-12">
                 <div class="md:w-1/2">
                     <div class="flex items-center gap-3 mb-4">
@@ -2639,13 +2921,13 @@
                         Software Engineer | Full Stack Development | Quality Engineering. Based in Mangaluru, Karnataka,
                         India.
                     </p>
-                    <div class="flex flex-wrap gap-4">
-                        <a class="btn-animate btn-invert-brown px-6 py-3 rounded-full font-label-md text-sm inline-flex items-center gap-2 shadow-md"
+                    <div class="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-4 w-full sm:w-auto">
+                        <a class="btn-animate btn-invert-brown px-3 py-2.5 sm:px-6 sm:py-3 rounded-full font-label-md text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 sm:gap-2 shadow-md whitespace-nowrap"
                             href="mailto:ailvedansh@gmail.com">
                             <span>Email Directly</span>
-                            <span class="material-symbols-outlined text-sm">north_east</span>
+                            <span class="material-symbols-outlined text-xs sm:text-sm">north_east</span>
                         </a>
-                        <a class="btn-animate btn-invert-light px-6 py-3 rounded-full font-label-md text-sm inline-flex items-center justify-center shadow-sm"
+                        <a class="btn-animate btn-invert-light px-3 py-2.5 sm:px-6 sm:py-3 rounded-full font-label-md text-xs sm:text-sm inline-flex items-center justify-center shadow-sm whitespace-nowrap"
                             href="assets/Vedansh_Harish_Ail_FullStack_Resume.pdf"
                             download="Vedansh_Harish_Ail_FullStack_Resume.pdf">
                             Download Resume
@@ -2703,15 +2985,56 @@
             <div
                 class="mt-16 pt-8 border-t border-border-subtle flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-text-muted">
                 <div>
-                    &copy; 2026 Vedansh Harish Ail. All rights reserved.
+                    &copy; 2026 Vedansh Harish Ail. All rights reserved. <span class="hidden sm:inline italic text-primary dark:text-primary">&middot; &ldquo;No loose ends. No console errors.&rdquo;</span>
                 </div>
-                <button id="back-to-top" class="hover:text-foreground transition-colors flex items-center gap-1">
-                    <span>Back to top</span>
-                    <span class="material-symbols-outlined text-xs">arrow_upward</span>
-                </button>
             </div>
         </div>
     </footer>
+
+    <!-- Floating 3D PNG Marvel Controls (Compact on Mobile, Full Size on Desktop) -->
+    <!-- 1. Miss Minutes TVA Quick-Nav Assistant (Bottom Left) -->
+    <div class="fixed bottom-3 left-3 sm:bottom-5 sm:left-5 z-40">
+        <button id="miss-minutes-3d" type="button" aria-label="Miss Minutes TVA Quick-Jump Assistant"
+            aria-expanded="false"
+            data-mcu-3d-png="assets/mcu/miss_minutes.png"
+            class="w-16 h-20 sm:w-36 sm:h-44 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
+            title="Hey y'all! Click for Quick Navigation &amp; Status">
+            <img src="assets/mcu/miss_minutes.png" alt="Miss Minutes"
+                class="w-full h-full object-contain transition-opacity duration-300" loading="lazy" />
+        </button>
+        <div id="miss-minutes-bubble"
+            class="hidden absolute bottom-full left-0 mb-2 w-64 p-3.5 rounded-2xl bg-surface-container border border-border-subtle shadow-xl text-xs text-foreground">
+            <p class="font-marvel uppercase tracking-wider text-[#C2410C] dark:text-[#FB923C] mb-1">Miss Minutes &bull; TVA Navigator</p>
+            <p class="text-text-muted leading-relaxed mb-2.5">&ldquo;Hey y&rsquo;all! Everything is proceeding according to plan.&rdquo;</p>
+            <div class="flex flex-wrap gap-1.5">
+                <a href="#work" class="px-2.5 py-1 rounded-full bg-surface-container-low border border-border-subtle hover:border-primary text-[11px] font-medium">Projects</a>
+                <a href="#skills" class="px-2.5 py-1 rounded-full bg-surface-container-low border border-border-subtle hover:border-primary text-[11px] font-medium">Skills</a>
+                <a href="#freelance" class="px-2.5 py-1 rounded-full bg-surface-container-low border border-border-subtle hover:border-primary text-[11px] font-medium">vha.lokh</a>
+                <a href="#direct-contact" class="px-2.5 py-1 rounded-full bg-primary text-on-primary text-[11px] font-medium">Contact</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Battle-Damaged Captain America 3D Shield Back-to-Top (Bottom Right) -->
+    <button id="cap-shield-3d" type="button" aria-label="Scroll back to top — On your left"
+        title="On your left. (Back to top)"
+        data-mcu-3d-png="assets/mcu/cap_shield.png"
+        class="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 w-11 h-11 sm:w-16 sm:h-16 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+        <img src="assets/mcu/cap_shield.png" alt="Captain America Shield"
+            class="w-full h-full object-contain transition-opacity duration-300" loading="lazy" />
+    </button>
+
+    <!-- Subtle Marvel Feedback Toast -->
+    <div id="mcu-toast" role="status" aria-live="polite"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-primary text-on-primary font-marvel tracking-wider text-xs uppercase shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
+    </div>
+
+    <!-- Large Razor-Sharp Marvel Weapon Custom Cursor (Desktop Pointer) -->
+    <img id="dagger-cursor" src="assets/mcu/thanos_sword_cursor.png" alt="" aria-hidden="true"
+        class="hidden fixed top-0 left-0 w-[140px] h-auto pointer-events-none z-[99999] select-none drop-shadow-[0_6px_12px_rgba(0,0,0,0.48)]" />
+
+    <!-- Single-Context Three.js PNG 3D Engine -->
+    <script src="assets/mcu-3d-png.js" defer></script>
 
     <!-- GSAP & Animation Libraries -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -2722,6 +3045,7 @@
     <!-- Core Interactive & Animation Scripts -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            console.log('%cFor All Time. Always. %c— Vedansh Harish Ail (Software Engineer | Full Stack | Quality Engineering)', 'color: #123C2D; font-weight: bold;', 'color: #8F7332;');
             // Safety fallback: if any external CDN fails, force all elements to remain fully visible
             const fallbackVisibility = () => {
                 document.querySelectorAll('.reveal, .reveal-pop, .hero-buttons, .hero-title, .hero-description, .hero-floating-card').forEach(el => {
@@ -2867,42 +3191,6 @@
                     });
                 });
 
-                // Interactive Dual-Photo Spotlight Reveal in About Section
-                const spotlightContainer = document.querySelector('.spotlight-image-container');
-                const revealWrapper = document.querySelector('.spotlight-reveal-wrapper');
-
-                if (spotlightContainer && revealWrapper) {
-                    const maskW = 160;
-                    const maskH = 94;
-
-                    spotlightContainer.addEventListener('mousemove', (e) => {
-                        const rect = spotlightContainer.getBoundingClientRect();
-                        const x = e.clientX - rect.left;
-                        const y = e.clientY - rect.top;
-
-                        revealWrapper.style.transition = 'none';
-                        revealWrapper.style.webkitMaskSize = `${maskW}px ${maskH}px`;
-                        revealWrapper.style.maskSize = `${maskW}px ${maskH}px`;
-
-                        const maskX = x - maskW / 2;
-                        const maskY = y - maskH / 2;
-                        revealWrapper.style.webkitMaskPosition = `${maskX}px ${maskY}px`;
-                        revealWrapper.style.maskPosition = `${maskX}px ${maskY}px`;
-                    });
-
-                    spotlightContainer.addEventListener('mouseleave', (e) => {
-                        const rect = spotlightContainer.getBoundingClientRect();
-                        const x = e.clientX - rect.left;
-                        const y = e.clientY - rect.top;
-
-                        revealWrapper.style.transition = 'mask-size 0.5s cubic-bezier(0.25, 1, 0.5, 1), -webkit-mask-size 0.5s cubic-bezier(0.25, 1, 0.5, 1), mask-position 0.5s cubic-bezier(0.25, 1, 0.5, 1), -webkit-mask-position 0.5s cubic-bezier(0.25, 1, 0.5, 1)';
-                        revealWrapper.style.webkitMaskPosition = `${x}px ${y}px`;
-                        revealWrapper.style.maskPosition = `${x}px ${y}px`;
-                        revealWrapper.style.webkitMaskSize = '0px 0px';
-                        revealWrapper.style.maskSize = '0px 0px';
-                    });
-                }
-
                 // Contact Form Submission Logic (In-Place Submission & Round Tick Mark Transformation)
                 const contactForm = document.getElementById('contact-form');
                 const submitBtn = document.getElementById('submit-btn');
@@ -3014,7 +3302,8 @@
                 status: "Available"
             }, null, 2);
 
-            copyJsonBtn.addEventListener('click', async () => {
+            copyJsonBtn.addEventListener('click', async (e) => {
+                e.stopPropagation();
                 try {
                     await navigator.clipboard.writeText(devConfigJson);
                     copyJsonIcon.textContent = 'check';
@@ -3028,6 +3317,286 @@
                 }
             });
         }
+
+        // Hero Variant ID Card (Flip on click/tap disabled for now)
+
+        // Lightweight CSS 3D Crest Tilt & Quote Interaction (Zero WebGL Overhead)
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document.querySelectorAll('.mcu-3d-badge').forEach((badge) => {
+            const inner = badge.querySelector('.mcu-3d-badge-inner');
+            if (!inner) return;
+            if (!prefersReduced) {
+                badge.addEventListener('pointermove', (e) => {
+                    const r = badge.getBoundingClientRect();
+                    const x = (e.clientX - r.left) / r.width - 0.5;
+                    const y = (e.clientY - r.top) / r.height - 0.5;
+                    inner.style.transform = `rotateX(${(-y * 24).toFixed(1)}deg) rotateY(${(x * 24).toFixed(1)}deg) scale(1.06)`;
+                }, { passive: true });
+                badge.addEventListener('pointerleave', () => {
+                    inner.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+                }, { passive: true });
+            }
+            badge.addEventListener('click', () => {
+                const quote = badge.getAttribute('data-mcu-quote');
+                if (quote) badge.setAttribute('title', quote);
+                if (!prefersReduced) {
+                    inner.style.transform = 'rotateY(360deg) scale(1.08)';
+                    setTimeout(() => { inner.style.transform = ''; }, 360);
+                }
+            });
+        });
+        // Useful Marvel 3D Crest Interactions + Toast Feedback
+        const mcuToast = document.getElementById('mcu-toast');
+        let toastTimer = null;
+        function showMcuToast(msg) {
+            if (!mcuToast || !msg) return;
+            mcuToast.textContent = msg;
+            mcuToast.classList.remove('opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => mcuToast.classList.add('opacity-0'), 2400);
+        }
+
+        document.querySelectorAll('[data-mcu-quote]').forEach((el) => {
+            el.addEventListener('click', () => {
+                showMcuToast(el.getAttribute('data-mcu-quote'));
+            });
+        });
+
+        const scarletBtn = document.getElementById('scarlet-crown-3d');
+        if (scarletBtn) {
+            scarletBtn.addEventListener('click', () => {
+                const toggle = document.querySelector('.theme-toggle-input');
+                if (toggle) {
+                    toggle.checked = !toggle.checked;
+                    toggle.dispatchEvent(new Event('change'));
+                }
+            });
+        }
+
+        const gauntletBtn = document.getElementById('infinity-gauntlet-3d');
+        if (gauntletBtn) {
+            gauntletBtn.addEventListener('click', () => {
+                const nameInput = document.querySelector('#contact-form input[name="name"]');
+                if (nameInput) nameInput.focus();
+            });
+        }
+
+        const spiderBtn = document.getElementById('spider-vinyl-3d');
+        if (spiderBtn) {
+            spiderBtn.addEventListener('click', () => {
+                const freelance = document.getElementById('freelance');
+                if (freelance) freelance.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+            });
+        }
+
+        // Miss Minutes Bubble + Cap Shield Back-to-Top
+        const missBtn = document.getElementById('miss-minutes-3d');
+        const missBubble = document.getElementById('miss-minutes-bubble');
+        if (missBtn && missBubble) {
+            missBtn.addEventListener('click', () => {
+                const open = missBubble.classList.toggle('hidden') === false;
+                missBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+        }
+        const capShieldTop = document.getElementById('cap-shield-3d');
+        if (capShieldTop) {
+            capShieldTop.addEventListener('click', () => {
+                showMcuToast('On your left.');
+                window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+            });
+        }
+
+        // Large Marvel Weapon Custom Cursor + Selector + Size Dropdown (Desktop fine pointer)
+        const daggerCursor = document.getElementById('dagger-cursor');
+        const cursorChoices = document.querySelectorAll('.cursor-choice');
+        const cursorSizeSelect = document.getElementById('cursor-size-select');
+        const activeClasses = ['border-[#A70104]', 'bg-[#A70104]', 'text-white', 'font-semibold', 'shadow-sm', 'dark:border-[#F7C700]', 'dark:bg-[#F7C700]', 'dark:text-[#231907]'];
+        const inactiveClasses = ['border-transparent', 'text-foreground/80', 'font-medium'];
+
+        function applyCursorSelection(src, label, notify) {
+            if (daggerCursor && src) {
+                daggerCursor.src = src;
+            }
+            cursorChoices.forEach((btn) => {
+                const active = btn.getAttribute('data-cursor-src') === src;
+                activeClasses.forEach((c) => btn.classList.toggle(c, active));
+                inactiveClasses.forEach((c) => btn.classList.toggle(c, !active));
+                btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+            try { localStorage.setItem('mcu-cursor-src', src); } catch (_) {}
+            if (notify && typeof showMarvelToast === 'function' && label) {
+                showMarvelToast(`${label} equipped.`);
+            }
+        }
+        function applyCursorSize(sizePx, notify) {
+            if (daggerCursor && sizePx) {
+                daggerCursor.style.width = sizePx;
+            }
+            if (cursorSizeSelect && sizePx) {
+                const hasOpt = Array.from(cursorSizeSelect.options).some((o) => o.value === sizePx);
+                if (hasOpt) cursorSizeSelect.value = sizePx;
+            }
+            try { localStorage.setItem('mcu-cursor-size', sizePx); } catch (_) {}
+            if (notify && typeof showMarvelToast === 'function' && cursorSizeSelect) {
+                const opt = cursorSizeSelect.options[cursorSizeSelect.selectedIndex];
+                showMarvelToast(`Cursor ${opt ? opt.text : sizePx}`);
+            }
+        }
+        try {
+            const savedCursor = localStorage.getItem('mcu-cursor-src');
+            if (savedCursor) applyCursorSelection(savedCursor, null, false);
+            const savedSize = localStorage.getItem('mcu-cursor-size');
+            if (savedSize) applyCursorSize(savedSize, false);
+        } catch (_) {}
+        cursorChoices.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                applyCursorSelection(
+                    btn.getAttribute('data-cursor-src'),
+                    btn.getAttribute('data-cursor-label'),
+                    true
+                );
+            });
+        });
+        if (cursorSizeSelect) {
+            cursorSizeSelect.addEventListener('change', (e) => {
+                applyCursorSize(e.target.value, true);
+            });
+        }
+        if (daggerCursor && window.matchMedia('(pointer: fine)').matches) {
+            document.body.classList.add('has-dagger-cursor');
+            window.addEventListener('pointermove', (e) => {
+                daggerCursor.classList.remove('hidden');
+                daggerCursor.style.transform = `translate3d(${e.clientX - 4}px, ${e.clientY - 4}px, 0)`;
+            }, { passive: true });
+            document.addEventListener('mouseleave', () => {
+                daggerCursor.classList.add('hidden');
+            });
+        }
+        // Dynamic Node-to-Node Spider Web Network across Featured Projects (#work)
+        function drawProjectsSpiderWeb() {
+            const work = document.getElementById('work');
+            const svg = document.getElementById('projects-spider-web-svg');
+            if (!work || !svg) return;
+
+            const w = work.clientWidth;
+            const h = work.clientHeight;
+            if (!w || !h) return;
+
+            svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+            const workRect = work.getBoundingClientRect();
+            const articles = Array.from(work.querySelectorAll('article')).filter((el) => el.offsetParent !== null);
+            if (!articles.length) {
+                svg.innerHTML = '';
+                return;
+            }
+
+            const pad = w < 640 ? 18 : 36;
+            const nodes = [{ x: w - (w < 640 ? 34 : 58), y: w < 640 ? 28 : 42 }];
+            articles.forEach((art, idx) => {
+                const r = art.getBoundingClientRect();
+                const ny = Math.min(h - 24, r.bottom - workRect.top + 14);
+                const nx = idx % 2 === 0 ? pad : w - pad;
+                nodes.push({ x: nx, y: ny });
+            });
+
+            const parts = [];
+            // 1. Node-to-node primary & secondary silk strands
+            for (let i = 0; i < nodes.length - 1; i++) {
+                const a = nodes[i];
+                const b = nodes[i + 1];
+                const mx = (a.x + b.x) / 2;
+                const my = (a.y + b.y) / 2 + 22;
+                parts.push(`<path d="M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>`);
+                parts.push(`<path d="M ${a.x.toFixed(1)} ${(a.y + 6).toFixed(1)} Q ${(mx - 8).toFixed(1)} ${(my + 16).toFixed(1)} ${b.x.toFixed(1)} ${(b.y - 4).toFixed(1)}" fill="none" stroke="currentColor" stroke-width="0.85" opacity="0.7"/>`);
+            }
+
+            // 2. Real spider_web.png anchor hubs at each alternating project node (node 0 already has the top-right corner web)
+            const webW = w < 640 ? 110 : 185;
+            const webH = Math.round(webW * (540 / 370));
+            nodes.forEach((n, idx) => {
+                if (idx === 0) return;
+                const isLeft = n.x < w / 2;
+                const yTop = Math.max(0, n.y - 28);
+                if (isLeft) {
+                    const xLeft = Math.max(0, n.x - 18);
+                    const tx = xLeft + webW;
+                    parts.push(`<g transform="translate(${tx.toFixed(1)}, ${yTop.toFixed(1)}) scale(-1, 1)"><image href="assets/mcu/spider_web.png" x="0" y="0" width="${webW}" height="${webH}" preserveAspectRatio="xMidYMid meet"/></g>`);
+                } else {
+                    const xLeft = Math.min(w - webW, n.x - webW + 18);
+                    parts.push(`<image href="assets/mcu/spider_web.png" x="${xLeft.toFixed(1)}" y="${yTop.toFixed(1)}" width="${webW}" height="${webH}" preserveAspectRatio="xMidYMid meet"/>`);
+                }
+            });
+
+            svg.innerHTML = parts.join('');
+        }
+
+        window.addEventListener('load', drawProjectsSpiderWeb);
+        let webResizeTimer = null;
+        window.addEventListener('resize', () => {
+            clearTimeout(webResizeTimer);
+            webResizeTimer = setTimeout(drawProjectsSpiderWeb, 120);
+        }, { passive: true });
+        if (viewMoreBtn) {
+            viewMoreBtn.addEventListener('click', () => setTimeout(drawProjectsSpiderWeb, 60));
+        }
+
+        // Mobile-only "Read more" toggle for Featured Projects (desktop/laptop unaffected)
+        (function initProjectMobileReadMore() {
+            const articles = document.querySelectorAll('#work article');
+            articles.forEach((art) => {
+                const desc = art.querySelector('p.font-body-lg');
+                const details = art.querySelector('div.space-y-1\\.5');
+                if (!desc || !details) return;
+
+                desc.classList.add('line-clamp-2', 'md:line-clamp-none');
+                details.classList.add('hidden', 'md:block');
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.setAttribute('aria-expanded', 'false');
+                btn.className = 'md:hidden inline-flex items-center gap-1 font-body-md text-xs font-semibold text-[#231907] dark:text-[#F8F5F0] hover:underline mb-4 cursor-pointer';
+                btn.textContent = 'Read more ↓';
+
+                btn.addEventListener('click', () => {
+                    const isHidden = details.classList.toggle('hidden');
+                    desc.classList.toggle('line-clamp-2', isHidden);
+                    btn.setAttribute('aria-expanded', String(!isHidden));
+                    btn.textContent = isHidden ? 'Read more ↓' : 'Show less ↑';
+                    setTimeout(drawProjectsSpiderWeb, 60);
+                });
+
+                desc.insertAdjacentElement('afterend', btn);
+            });
+        })();
+
+        // Mobile-only compact Experience cards (first 2 bullets + "Read more" toggle; desktop unaffected)
+        (function initExperienceMobileCompact() {
+            const lists = document.querySelectorAll('#experience ul');
+            lists.forEach((ul) => {
+                const items = Array.from(ul.children).filter((el) => el.tagName === 'LI');
+                if (items.length <= 2) return;
+                const extra = items.slice(2);
+                extra.forEach((li) => li.classList.add('hidden', 'md:flex'));
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.setAttribute('aria-expanded', 'false');
+                btn.className = 'md:hidden inline-flex items-center gap-1 font-body-md text-xs font-semibold text-[#231907] dark:text-[#F8F5F0] hover:underline mt-3 cursor-pointer';
+                btn.textContent = 'Read more ↓';
+
+                let expanded = false;
+                btn.addEventListener('click', () => {
+                    expanded = !expanded;
+                    extra.forEach((li) => li.classList.toggle('hidden', !expanded));
+                    btn.setAttribute('aria-expanded', String(expanded));
+                    btn.textContent = expanded ? 'Show less ↑' : 'Read more ↓';
+                });
+
+                ul.insertAdjacentElement('afterend', btn);
+            });
+        })();
+
+        drawProjectsSpiderWeb();
     </script>
 </body>
 
